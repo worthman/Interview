@@ -1,0 +1,100 @@
+/**
+ * Interview Hub 自定义主题样式
+ * 简洁专业的技术博客风格
+ */
+
+:root {
+  /* 品牌主色：沉稳的靛蓝色系，突出专业感 */
+  --vp-c-brand-1: #3451b2;
+  --vp-c-brand-2: #3a5ccc;
+  --vp-c-brand-3: #5672cd;
+  --vp-c-brand-soft: rgba(84, 114, 205, 0.14);
+
+  /* 首页 Hero 渐变标题 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #3451b2 30%, #41d1ff);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    rgba(52, 81, 178, 0.5) 30%,
+    rgba(65, 209, 255, 0.5)
+  );
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #7f9cf5;
+  --vp-c-brand-2: #667eea;
+  --vp-c-brand-3: #5a67d8;
+  --vp-c-brand-soft: rgba(102, 126, 234, 0.16);
+}
+
+/* 首页特性卡片：悬浮微动效 */
+.VPFeature {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.VPFeature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--vp-c-brand-2);
+}
+
+/* 文档标题（题目）：左侧品牌色竖线，强化题目辨识度 */
+.vp-doc h2 {
+  border-top: none;
+  margin-top: 40px;
+  padding: 6px 0 6px 14px;
+  border-left: 4px solid var(--vp-c-brand-1);
+  background: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 65%);
+  border-radius: 0 6px 6px 0;
+  font-size: 20px;
+}
+
+/* 代码块圆角与阴影 */
+.vp-doc div[class*='language-'] {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 表格样式优化 */
+.vp-doc table {
+  width: 100%;
+  display: table;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-brand-soft);
+  font-weight: 600;
+}
+
+/* 自定义容器（tip/warning/details）微调 */
+.vp-doc .custom-block {
+  border-radius: 8px;
+}
+
+.vp-doc .custom-block.details {
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .custom-block.details summary {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+/* 难度徽章：在题目标题后使用 <Badge> 时的配色 */
+.vp-doc .VPBadge.tip { background-color: rgba(16, 185, 129, 0.14); color: #059669; }
+.vp-doc .VPBadge.warning { background-color: rgba(234, 179, 8, 0.14); color: #b45309; }
+.vp-doc .VPBadge.danger { background-color: rgba(244, 63, 94, 0.14); color: #e11d48; }
+
+.dark .vp-doc .VPBadge.tip { color: #34d399; }
+.dark .vp-doc .VPBadge.warning { color: #fbbf24; }
+.dark .vp-doc .VPBadge.danger { color: #fb7185; }
+
+/* 侧边栏当前项加粗 */
+.VPSidebarItem.is-active > .item > .link > .text {
+  font-weight: 700;
+}
