@@ -2,6 +2,19 @@
 
 精选 AI Agent 方向的课程、书籍、论文与社区资源，按学习阶段排序。
 
+## 📑 站内讲义在线预览
+
+尚硅谷大模型技术系列讲义，已整理为网页版支持在线阅读，含完整代码演示：
+
+| 资料 | 分类标签 | 在线预览 | 推荐理由 |
+| --- | --- | --- | --- |
+| 大模型技术之 LangChain（V1.0.2） | <Badge type="tip" text="LangChain" /> <Badge type="info" text="框架学习" /> <Badge type="info" text="RAG" /> | [点击阅读](/ai-agent/langchain-notes) | Model I/O、LCEL、RAG 全链路、Agent 工具调用，适合入门打基础 |
+| 大模型技术之 LangGraph（V1.0.3） | <Badge type="tip" text="LangGraph" /> <Badge type="info" text="框架学习" /> <Badge type="info" text="多智能体" /> | [点击阅读](/ai-agent/langgraph-notes) | State/Nodes/Edges 图编排、Command、持久化与流处理，进阶必学 |
+
+::: tip 学习顺序建议
+先学 **LangChain**（模型调用与 RAG 基础），再学 **LangGraph**（有状态工作流与多智能体编排），两者配合 [Agent 框架与工程实践](/ai-agent/frameworks) 面试题食用效果更佳。
+:::
+
 ## 📖 入门课程
 
 | 资料 | 类型 | 地址 | 推荐理由 |

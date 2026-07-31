@@ -54,6 +54,13 @@ export default defineConfig({
             { text: '📚 学习资料推荐', link: '/ai-agent/resources' },
             { text: '🌟 精选开源项目', link: '/ai-agent/projects' }
           ]
+        },
+        {
+          text: '讲义在线预览',
+          items: [
+            { text: '📑 LangChain 讲义', link: '/ai-agent/langchain-notes' },
+            { text: '📑 LangGraph 讲义', link: '/ai-agent/langgraph-notes' }
+          ]
         }
       ],
       '/python/': [
