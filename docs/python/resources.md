@@ -30,6 +30,22 @@
 | LeetCode | 刷题平台 | [leetcode.cn](https://leetcode.cn/) | 算法题用 Python 刷，熟悉常用内置函数 |
 | pytudes | GitHub 仓库 | [github.com/norvig/pytudes](https://github.com/norvig/pytudes) | Peter Norvig 的 Python 练习曲，代码品味标杆 |
 
+## 🔥 掘金热门面试文章（近两年）
+
+| 文章 | 内容亮点 |
+| --- | --- |
+| [一文搞懂 Python 并发：GIL、多线程 / 多进程 / 协程怎么选](https://juejin.cn/post/7651932218912522280) | 面试最高频的并发选型题：I/O 密集 vs CPU 密集的完整决策框架 |
+| [Python 面试官：你来解释一下协程的实现原理](https://juejin.cn/post/7494149952697991178) | 从 yield 到 asyncio 的协程演进史，含常用 API 与使用场景 |
+| [Python 并发编程：从 GIL 的枷锁到异步的自由](https://juejin.cn/post/7468659119278669835) | 并发模型三阶段演进梳理，适合建立完整知识图谱 |
+| [后端 Python / Node 面试题（完整答案版）](https://juejin.cn/post/7643355476539867142) | FastAPI 特性、Pydantic 校验、依赖注入等现代 Python 后端考点含标准答案 |
+| [FastAPI 面试题系统总结](https://juejin.cn/post/7616650313060597811) | 由浅入深覆盖 FastAPI 高频考点：依赖注入、异步、性能原理 |
+| [Python 多线程、多进程与协程面试题解析](https://juejin.cn/post/7358649535382994984) | 逐题解析常见并发面试题，适合刷题前查漏补缺 |
+| [Python 并发编程模型：面试中的重点考察点](https://juejin.cn/post/7358709354423943203) | 总结并发面试四大易错点：并发/并行混淆、GIL 影响、IPC、协程调度 |
+
+::: warning 阅读提示
+掘金文章质量参差不齐且可能随时间失效，建议以官方文档与本站题解为准，文章作为面试视角与真题风向的补充参考。
+:::
+
 ## 🌐 社区与资讯
 
 - [Python 官方论坛](https://discuss.python.org/) —— PEP 讨论第一现场

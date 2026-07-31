@@ -31,6 +31,22 @@
 | hello-algo | GitHub | [krahets/hello-algo](https://github.com/krahets/hello-algo) ⭐ 100k+ | 动画图解数据结构与算法，含 Java 实现 |
 | advanced-java | GitHub | [doocs/advanced-java](https://github.com/doocs/advanced-java) ⭐ 75k+ | 互联网 Java 进阶：高并发 / 分布式 / 高可用 |
 
+## 🔥 掘金热门面试文章（近两年）
+
+| 文章 | 内容亮点 |
+| --- | --- |
+| [2025 年最全 Java 面试题，热门高频 200 题 + 答案汇总](https://juejin.cn/post/7485938326337536051) | 覆盖 Netty 零拷贝、粘包拆包、Reactor 模型、JVM 调优等高阶考点 |
+| [2025 年吃透 Java 热门面试场景题](https://juejin.cn/post/7554911110219759668) | 场景题专项：面试官深挖追问的应对思路，NIO 多路复用等实战剖析 |
+| [Java 高频面试题总结（2026 通用版）](https://juejin.cn/post/7612949440031096832) | MyBatis / ORM 专项高频题，适合持久层考点集中突破 |
+| [2025 年最全 Java 面试题及答案汇总（208 道）](https://juejin.cn/post/7451146716386115634) | 从 JDK/JRE 区别到 hashCode 约定，基础八股地毯式覆盖 |
+| [Java 面试题及答案最全总结（2025 版）](https://juejin.cn/post/7512671108395581490) | JVM 调优专项突出：调优目标、工具链、GC 算法与参数配置 |
+| [阿里二面：1000 万短信 1 小时发完，怎么设计线程池？](https://juejin.cn/post/7626595191144595456) | 线程池调优实战名篇：为什么 Executors 是生产禁区、参数设计三层境界 |
+| [2025 年后端程序员的「抗卷」生存指南](https://juejin.cn/post/7542441287921303602) | 面试趋势分析：GC 日志分析、CompletableFuture、内存泄漏排查是分水岭 |
+
+::: warning 阅读提示
+掘金文章质量参差不齐且可能随时间失效，建议以官方文档与本站题解为准，文章作为面试视角与真题风向的补充参考。
+:::
+
 ## 🌐 社区与资讯
 
 - [Inside Java](https://inside.java/) —— OpenJDK 官方博客与播客
