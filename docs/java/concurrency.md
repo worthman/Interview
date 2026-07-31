@@ -183,3 +183,121 @@ count.incrementAndGet();   // 底层：自旋 CAS(V, expect, expect+1)
 
 **高频追问**：*Atomic 类与 volatile 的关系？* → Atomic 内部的 value 用 volatile 保证可见性，CAS 保证复合操作原子性，两者配合缺一不可。
 :::
+
+## Java 线程有哪些状态？各状态之间如何转换？ <Badge type="danger" text="必考" />
+
+::: details 参考答案
+`java.lang.Thread.State` 枚举定义了 **6 种状态**：
+
+| 状态 | 含义 | 进入条件 |
+| --- | --- | --- |
+| NEW | 已创建未启动 | `new Thread()` 后未调 `start()` |
+| RUNNABLE | 可运行（含 OS 的就绪+运行） | 调用 `start()` 后 |
+| BLOCKED | 阻塞等 synchronized 锁 | 竞争 `synchronized` 失败 |
+| WAITING | 无限期等待，需显式唤醒 | `wait()`、`join()`、`LockSupport.park()` |
+| TIMED_WAITING | 限时等待，超时自动恢复 | `sleep(ms)`、`wait(ms)`、`join(ms)`、`parkNanos()` |
+| TERMINATED | 生命周期结束 | `run()` 正常结束或抛未捕获异常 |
+
+**状态转换图**：
+
+```text
+NEW ──start()──▶ RUNNABLE ──run()结束/异常──▶ TERMINATED
+                  │  ▲
+   竞争sync锁失败  │  │ 获得锁
+                  ▼  │
+                BLOCKED
+                  
+ RUNNABLE ──wait()/join()/park()──▶ WAITING ──notify()/unpark()/目标线程结束──▶ RUNNABLE
+ RUNNABLE ──sleep(ms)/wait(ms)──▶ TIMED_WAITING ──超时或被唤醒──▶ RUNNABLE
+```
+
+**关键细节（面试常考）**：
+- `start()` 后并非立即执行，只是进入就绪队列等 CPU 调度；Java 把 OS 的"就绪/运行"统一归为 RUNNABLE；
+- **BLOCKED 只针对 synchronized**；`Lock.lock()` 的等待是 WAITING/TIMED_WAITING（底层是 park）；
+- `sleep(ms)` **不释放锁**，`wait(ms)` **释放锁**——两者核心区别；
+- 被唤醒的线程不是直接运行，而是回到 RUNNABLE 等调度；
+- TERMINATED 的线程不能再 `start()`，否则抛 `IllegalThreadStateException`。
+:::
+
+## 读锁和写锁有什么区别？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+读写锁是 `ReentrantReadWriteLock` 提供的两种锁，核心是**读写分离**：
+
+| 维度 | 读锁（共享锁） | 写锁（独占锁） |
+| --- | --- | --- |
+| 互斥性 | 读-读不互斥，多线程可同时持有 | 写-写、写-读均互斥，同时只能一个线程持有 |
+| 适用场景 | 读远多于写：配置读取、缓存查询 | 修改共享资源：数据入库、配置更新 |
+| 开销 | 小，只需判断是否有写锁 | 大，需等所有读锁释放，阻塞所有其他线程 |
+| 可见性 | 保证读期间数据不被改 | 保证修改对后续所有读可见 |
+
+**锁降级与锁升级（高频考点）**：
+- **锁降级（允许）**：持有写锁的线程可再获取读锁，然后释放写锁——保证修改后紧接着读到自己写的数据；
+- **锁升级（禁止）**：持有读锁再申请写锁会失败——若两个读线程同时升级，互等对方释放读锁，必然死锁。
+
+```java
+ReentrantReadWriteLock rw = new ReentrantReadWriteLock();
+rw.writeLock().lock();
+try {
+    updateCache();
+    rw.readLock().lock();   // 锁降级：写锁内先拿读锁
+} finally {
+    rw.writeLock().unlock(); // 释放写锁，仍持有读锁
+}
+```
+
+**高频追问**：*读多写少但写线程总抢不到锁怎么办？* → 读锁频繁时写线程可能饥饿，JDK 8+ 可改用 `StampedLock`（支持乐观读，写优先级更好），但它不可重入、不支持 Condition。
+:::
+
+## 开发中如何避免死锁？出现死锁故障怎么排查解决？ <Badge type="danger" text="必考" />
+
+::: details 参考答案
+**预防：破坏死锁四个必要条件**（互斥、请求与保持、不可剥夺、循环等待）：
+
+1. **统一加锁顺序**：所有线程按固定顺序（如资源 ID 从小到大）获取多把锁，彻底消除循环等待——最有效的手段；
+2. **缩短持锁时间**：只在核心临界区加锁，用完立即释放；
+3. **避免嵌套加锁**；必须嵌套时严格控制层级与顺序；
+4. **锁超时**：`tryLock(timeout)` 超时自动放弃，破坏"请求与保持"；`lockInterruptibly()` 支持中断；
+5. **用无锁方案替代**：`ConcurrentHashMap` 等并发容器、Atomic 原子类，从根上减少锁。
+
+**线上死锁排查四步**：
+
+```bash
+jps                          # 1. 找到 Java 进程 ID
+jstack <pid> > dump.txt      # 2. 导出线程堆栈
+# 3. 搜索 "Found one Java-level deadlock"，jstack 会直接标出
+#    死锁线程：处于 BLOCKED、持有锁 A 同时等待锁 B
+# 4. 紧急止损：重启服务恢复业务，再结合代码定位修复
+```
+
+**修复与预防闭环**：定位违反加锁顺序/嵌套锁的代码 → 调整锁顺序或加 tryLock 超时 → 压测验证 → 完善监控告警（线程 BLOCKED 数量骤升时预警）+ 代码评审加入死锁检查项。
+
+**面试加分点**：提及 `Arthas thread -b` 一条命令直接定位死锁线程；以及 `ThreadMXBean.findDeadlockedThreads()` 可在代码内做死锁自检。
+:::
+
+## 线程池频繁触发拒绝策略该怎么办？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+频繁拒绝的本质：**任务提交速度持续大于处理能力**。按"紧急止损 → 定位原因 → 参数/任务优化 → 架构优化"四步处理：
+
+**1. 紧急止损**
+- 拒绝策略临时改为 `CallerRunsPolicy`（调用者运行，天然背压降速），避免任务直接丢弃；
+- 立即监控四个指标：活跃线程数、队列积压长度、任务执行耗时、拒绝次数。
+
+**2. 定位原因（三类）**
+
+| 原因 | 特征 | 对策 |
+| --- | --- | --- |
+| 参数不合理 | 核心/最大线程数过小、队列容量不足 | CPU 密集型 ≈ 核数，IO 密集型适当加大；用有界队列（无界队列会让最大线程数失效且有 OOM 风险） |
+| 任务执行太慢 | 单任务耗时高（慢 SQL、外部接口超时） | 优先优化任务本身，缩短耗时让线程快速释放 |
+| 流量突增 | 瞬时峰值超过设计容量 | 走架构层面优化 |
+
+**3. 架构优化**
+- **业务隔离**：不同模块独立线程池，防止一个模块压满拖垮其他模块；
+- **消息队列削峰填谷**：任务先入 MQ 缓冲，线程池平稳消费；
+- **水平扩容**：单节点扩为集群；
+- **优先级与降级**：核心任务优先，非核心任务高压时降级或延迟。
+
+**面试加分点**：强调回答思路而非背参数——先止损保业务，再用监控数据区分"配置问题 vs 任务问题 vs 容量问题"，避免上来就盲目调大线程数（可能把下游数据库压垮）。
+:::
+

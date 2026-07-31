@@ -106,3 +106,74 @@ while (Date.now() - start < 200) {} // 阻塞 200ms → 输出约 200
 
 **常见追问**：*需要精确计时怎么办？* → 用 `requestAnimationFrame`（跟随渲染帧）、Web Worker（不受主线程阻塞）或基于 `performance.now()` 的时间补偿。
 :::
+
+## 浏览器和 Node.js 的事件循环有什么区别？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+两者都是"宏任务 + 微任务"模型，但实现机制和执行细节有明显差异：
+
+| 维度 | 浏览器 | Node.js |
+| --- | --- | --- |
+| 实现基础 | HTML 规范，各宿主自行实现 | 基于 **libuv** 库 |
+| 队列结构 | 宏任务队列（+ 微任务队列） | 分为**多个阶段**，每阶段有独立宏任务队列 |
+| 执行节奏 | 每执行完**一个**宏任务就清空所有微任务 | 微任务在**阶段切换间隙**执行（早期版本是同阶段队列批量执完才处理微任务） |
+| 特有微任务 | 无 | `process.nextTick`，优先级**高于**其他微任务（如 Promise 回调） |
+| 特有宏任务 | 定时器、DOM 事件、AJAX | `setImmediate`、I/O 回调 |
+
+**Node.js 事件循环六个阶段**：
+
+```text
+timers（setTimeout/setInterval）
+  → pending callbacks（上轮延迟的 I/O 回调）
+  → idle, prepare（内部使用）
+  → poll（I/O 轮询，大部分回调在这执行）
+  → check（setImmediate）
+  → close callbacks（关闭事件）
+```
+
+```js
+// 经典面试题：Node 中的执行顺序
+setTimeout(() => console.log('timeout'), 0);
+setImmediate(() => console.log('immediate'));
+process.nextTick(() => console.log('nextTick'));
+Promise.resolve().then(() => console.log('promise'));
+// nextTick → promise → timeout/immediate（主模块中两者顺序不确定，I/O 回调内 immediate 必先）
+```
+
+**面试加分点**：指出 Node 11+ 已向浏览器行为对齐——每执行完一个定时器宏任务就清空微任务，而不再批量执行同阶段队列，但阶段化架构和 nextTick 优先级的差异依然存在。
+:::
+
+## Promise 常用方法有哪些？all、race、allSettled、any 的区别？ <Badge type="tip" text="基础" />
+
+::: details 参考答案
+**实例方法**：`then`（处理成功）、`catch`（捕获异常）、`finally`（无论成败都执行）；**静态方法**：`resolve`、`reject`、`all`、`race`、`allSettled`、`any`。
+
+**四个组合方法对比**：
+
+| 方法 | 成功条件 | 失败条件 | 结果形态 |
+| --- | --- | --- | --- |
+| `Promise.all` | 全部成功 | **任一失败立即整体失败** | 成功值数组（保持顺序） |
+| `Promise.race` | 第一个完成的成功 | 第一个完成的失败 | 最先改变状态者的结果（无论成败） |
+| `Promise.allSettled` | **永不失败** | — | `{status, value/reason}` 数组 |
+| `Promise.any` | 任一成功即成功 | **全部失败**才失败（`AggregateError`） | 第一个成功的值 |
+
+```js
+const ok = Promise.resolve(1);
+const fail = Promise.reject(new Error('boom'));
+
+Promise.all([ok, fail]).catch(e => e.message);        // 'boom'：一个失败就整体失败
+Promise.race([ok, fail]).then(v => v);                // 1：谁快要谁
+Promise.allSettled([ok, fail]).then(rs => rs);
+// [{status:'fulfilled', value:1}, {status:'rejected', reason:Error}]
+Promise.any([fail, ok]).then(v => v);                 // 1：只要有一个成功
+```
+
+**选型建议**：
+- 多个接口**缺一不可**（如页面初始化必需数据）→ `all`；
+- 多个接口**允许部分失败**、需要汇总成败明细 → `allSettled`；
+- **超时控制** → `race([fetchData(), timeout(5000)])`；
+- **多源容灾**（任一 CDN/镜像返回即可） → `any`。
+
+**常见追问**：*`all` 某个 Promise 失败后，其他 Promise 会停止吗？* → 不会，Promise 不可取消，其他请求仍在执行，只是结果被忽略；需要真正取消要配合 `AbortController`。
+:::
+

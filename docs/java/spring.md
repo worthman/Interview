@@ -166,3 +166,100 @@ public void transfer(...) { ... }
 - *如何排除某个自动配置？* → `@SpringBootApplication(exclude = DataSourceAutoConfiguration.class)`；
 - *自定义 Starter 怎么做？* → 写自动配置类 + 条件注解 + `AutoConfiguration.imports` 注册文件 + `spring-configuration-metadata` 提示。
 :::
+
+## 简述 SpringMVC 请求处理过程的底层工作机制 <Badge type="danger" text="必考" />
+
+::: details 参考答案
+核心：由 **DispatcherServlet（前端控制器）** 统一调度，按"请求 → 查找映射 → 执行处理 → 渲染响应"的标准化流程完成：
+
+```text
+客户端请求
+  │
+  ▼
+DispatcherServlet（入口，只负责调度）
+  │ ① 从 HandlerMapping 按 URL 找到 Controller 方法，返回处理器执行链（Handler + 拦截器）
+  │ ② 找到匹配的 HandlerAdapter，适配调用目标方法（参数绑定/类型转换），得到 ModelAndView
+  │ ③ 过程中有异常 → 交给 HandlerExceptionResolver 统一处理
+  │ ④ ModelAndView 交给 ViewResolver 解析出具体视图
+  │ ⑤ View 渲染（模型数据填充视图），返回响应
+  ▼
+客户端响应
+```
+
+**关键设计**：DispatcherServlet 只负责调度不处理业务，真正的逻辑由映射器、适配器、视图解析器等组件协作完成（责任链模式），这是 SpringMVC 架构清晰、易于扩展的原因。
+
+**高频追问**：
+- *前后端分离项目还走视图解析吗？* → `@ResponseBody`/`@RestController` 场景下跳过 ④⑤，由 `HttpMessageConverter` 直接把返回值序列化为 JSON 写入响应体；
+- *拦截器在哪里执行？* → `preHandle`（适配器调用前）→ `postHandle`（返回 ModelAndView 后）→ `afterCompletion`（渲染完成后，异常也执行）。
+:::
+
+## MyBatis 如何实现延迟加载？一级、二级缓存的访问顺序是什么？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+**延迟加载（懒加载）**：针对关联查询（一对一/一对多）场景，让关联数据在**真正被使用时**才触发 SQL，减少不必要的数据库交互。
+
+**开启方式**（全局配置两个参数）：
+```yaml
+mybatis:
+  configuration:
+    lazy-loading-enabled: true        # 开启全局懒加载
+    aggressive-lazy-loading: false    # 关闭积极懒加载，只有直接访问关联属性才加载
+```
+
+**核心实现：分步查询（嵌套查询）**——只有拆成"主查询 + 关联查询"两条独立 SQL 才能懒加载：
+
+```xml
+<resultMap id="UserResultMap" type="User">
+    <id column="id" property="id"/>
+    <!-- 订单列表：分步查询 + 懒加载 -->
+    <collection property="orders" ofType="Order"
+                select="com.mapper.OrderMapper.getOrdersByUserId"
+                column="id"
+                fetchType="lazy"/>  <!-- 优先级高于全局配置 -->
+</resultMap>
+```
+
+查用户时只执行"查用户"SQL，调用 `user.getOrders()` 时才触发"查订单"SQL。**底层通过动态代理实现**：加载主数据时为关联属性生成代理对象，调用其方法时代理触发 SQL 查询并赋值。
+
+**缓存访问顺序：先二级 → 再一级 → 最后数据库**：
+
+```text
+查询请求
+  │ ① 查二级缓存（跨 SqlSession，Mapper/namespace 级别）——命中直接返回
+  │ ② 查一级缓存（SqlSession 级别，会话内本地缓存）——命中直接返回
+  │ ③ 执行 SQL 查数据库 → 结果先存一级缓存；若开启了二级缓存，提交时同步到二级缓存
+```
+
+**高频追问**：
+- *一级缓存什么时候失效？* → 执行增删改、`sqlSession.clearCache()`、不同 SqlSession 间本就不共享；Spring 集成下每次查询默认新开 SqlSession，一级缓存基本失效；
+- *二级缓存为什么生产慎用？* → 按 namespace 隔离，多表关联查询时另一个 namespace 的更新不会失效本 namespace 缓存，容易读到脏数据；分布式环境下应用多实例缓存不一致，通常用 Redis 等外部缓存替代。
+:::
+
+## 说说你对 SpringBoot 外部化配置的理解 <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+**核心思想**：把配置从代码中抽离到外部文件/环境中，不改代码、不重新打包就能调整运行参数——开发/测试/生产一套代码，切换配置即可适配不同环境。
+
+**常用配置源优先级（高 → 低，高优先级覆盖低优先级）**：
+
+| 优先级 | 配置源 | 示例 |
+| --- | --- | --- |
+| 1 | 命令行参数 | `java -jar app.jar --server.port=9090` |
+| 2 | Java 系统属性 | `-Dserver.port=9090` |
+| 3 | 操作系统环境变量 | `SERVER_PORT=9090` |
+| 4 | jar 包**外**的 `application-{profile}.yml` | 部署目录下的配置 |
+| 5 | jar 包**内**的 `application-{profile}.yml` | 打包进去的 profile 配置 |
+| 6 | jar 包外的 `application.yml` | — |
+| 7 | jar 包内的 `application.yml` | — |
+| 8 | `@PropertySource`、默认属性 | — |
+
+**三条实用规律**：
+1. **命令行 > 环境变量 > 配置文件**：线上应急改参数不用重新打包；
+2. **包外 > 包内**：运维可在部署目录放配置覆盖 jar 内默认值；
+3. **profile 配置 > 通用配置**：`application-prod.yml` 覆盖 `application.yml` 同名项。
+
+**使用方式**：`@Value("${key}")` 单个注入；`@ConfigurationProperties(prefix = "xx")` 批量绑定到对象（推荐，支持校验与 IDE 提示）；`Environment` 编程式读取。
+
+**高频追问**：*配置中心（Nacos/Apollo）的配置优先级？* → 配置中心作为远程配置源通常优先级高于本地文件（可配置），且支持动态刷新（`@RefreshScope`），这是外部化配置思想在微服务下的延伸。
+:::
+

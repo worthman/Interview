@@ -140,3 +140,103 @@ function throttle(fn, interval) {
 2. ESM 导出的是**绑定（引用）**，CJS 是**值的浅拷贝**；
 3. ESM 自带严格模式且顶层 `this` 为 `undefined`。
 :::
+
+## 如何通过原型链实现继承？常见继承方式有哪些？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+原型链继承的核心：**让子类的原型对象指向父类实例**，子类实例就能顺着原型链访问到父类的属性和方法。
+
+**六种常见继承方式演进**：
+
+| 方式 | 做法 | 缺陷 |
+| --- | --- | --- |
+| 原型链继承 | `Child.prototype = new Parent()` | 引用类型属性被所有实例共享；无法向父类传参 |
+| 借用构造函数 | 子类内 `Parent.call(this, args)` | 解决共享与传参，但方法定义在构造函数里无法复用 |
+| 组合继承 | 原型链继方法 + 构造函数继属性 | 调用两次父构造函数，原型上有多余属性 |
+| 原型式继承 | `Object.create(obj)` 基于现有对象 | 同原型链继承，引用类型共享 |
+| 寄生式继承 | 原型式继承外封一层函数增强对象 | 方法无法复用 |
+| **寄生组合式继承** | 用 `Object.create(Parent.prototype)` 代替 `new Parent()` | 最理想，ES6 class 之前的最佳方案 |
+
+**寄生组合式继承（重点能手写）**：
+
+```js
+function Parent(name) {
+  this.name = name;
+  this.colors = ['red', 'blue'];
+}
+Parent.prototype.sayName = function () { return this.name; };
+
+function Child(name, age) {
+  Parent.call(this, name);      // 继承实例属性（只调一次父构造）
+  this.age = age;
+}
+Child.prototype = Object.create(Parent.prototype); // 继承原型方法，不实例化父类
+Child.prototype.constructor = Child;               // 修复 constructor 指向
+```
+
+**常见追问**：*ES6 `class extends` 和寄生组合式继承的关系？* → `extends` 是语法糖，底层同样基于原型链；区别在于 class 子类必须先 `super()` 才能用 `this`（先创建父类实例再修饰），且 class 能正确继承内置对象（如 Array）。
+:::
+
+## 什么是函数柯里化？实现原理和应用场景是什么？ <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+**柯里化（Currying）**是把接受多个参数的函数转换成一系列接受单个（或部分）参数的函数的技术。核心原理：**利用闭包保存每次传入的参数，不断返回新函数，直到参数收集完成后再统一执行原函数**。
+
+```js
+// 通用 curry 实现
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn.apply(this, args);          // 参数够了，执行原函数
+    }
+    return (...rest) => curried.apply(this, [...args, ...rest]); // 闭包继续收集
+  };
+}
+
+const add = (a, b, c) => a + b + c;
+const curriedAdd = curry(add);
+curriedAdd(1)(2)(3);   // 6
+curriedAdd(1, 2)(3);   // 6
+```
+
+**应用场景**：
+1. **参数复用**：固定公共参数，避免重复传递——如 `const post = request('POST')` 后反复用 `post(url, data)`；
+2. **延迟执行**：参数分批准备好才真正调用；
+3. **函数组合**：柯里化后的单参函数才能方便地 `compose`/`pipe`；
+4. 结合防抖节流做逻辑封装，提升函数的适用性与可读性。
+
+**常见追问**：*柯里化和偏函数（Partial Application）的区别？* → 柯里化是"多参 → 一系列单参"的彻底拆解；偏函数是一次性固定部分参数返回新函数（如 `fn.bind(null, a)`），只拆一次。
+:::
+
+## 手写 instanceof 运算符 <Badge type="warning" text="进阶" />
+
+::: details 参考答案
+`instanceof` 的本质：**沿着对象的原型链向上查找，判断构造函数的 `prototype` 是否出现在链上**，找到返回 `true`，查到原型链顶端（`null`）仍未找到则返回 `false`。
+
+```js
+function myInstanceof(obj, Ctor) {
+  // 基本类型直接返回 false
+  if (obj === null || (typeof obj !== 'object' && typeof obj !== 'function')) {
+    return false;
+  }
+  if (typeof Ctor !== 'function') {
+    throw new TypeError('Right-hand side is not callable');
+  }
+  let proto = Object.getPrototypeOf(obj);   // 优于 obj.__proto__
+  while (proto !== null) {
+    if (proto === Ctor.prototype) return true;
+    proto = Object.getPrototypeOf(proto);   // 继续向上查找
+  }
+  return false;
+}
+
+myInstanceof([], Array);   // true（[] → Array.prototype）
+myInstanceof([], Object);  // true（Array.prototype → Object.prototype）
+myInstanceof(1, Number);   // false（基本类型）
+```
+
+**常见追问**：
+- *`instanceof` 的局限？* → 基本类型无效；跨 iframe/跨 realm 失效（不同全局环境的 `Array.prototype` 不是同一个，应用 `Array.isArray`）；
+- *更精确的类型判断？* → `Object.prototype.toString.call(x)` 返回 `[object Type]`，对所有类型都适用。
+:::
+
