@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/Interview/',
   lang: 'zh-CN',
   title: 'Interview Hub',
-  description: 'AI Agent、Python、Java 面试题知识库 —— 系统化整理高频面试题与深度解析',
+  description: 'AI Agent、Python、Java、JavaScript 面试题知识库 —— 系统化整理高频面试题与深度解析',
   lastUpdated: true,
   cleanUrls: true,
 
@@ -30,6 +30,7 @@ export default defineConfig({
       { text: 'AI Agent', link: '/ai-agent/', activeMatch: '/ai-agent/' },
       { text: 'Python', link: '/python/', activeMatch: '/python/' },
       { text: 'Java', link: '/java/', activeMatch: '/java/' },
+      { text: 'JavaScript', link: '/js/', activeMatch: '/js/' },
       { text: '贡献指南', link: '/contribute' }
     ],
 
@@ -70,6 +71,18 @@ export default defineConfig({
             { text: 'JVM 虚拟机', link: '/java/jvm' },
             { text: 'Spring 生态', link: '/java/spring' },
             { text: '🧪 在线演示 Playground', link: '/java/playground' }
+          ]
+        }
+      ],
+      '/js/': [
+        {
+          text: 'JavaScript 面试题',
+          items: [
+            { text: '专题导览', link: '/js/' },
+            { text: '语言基础', link: '/js/basics' },
+            { text: '进阶特性', link: '/js/advanced' },
+            { text: '异步编程', link: '/js/async' },
+            { text: '🧪 在线演示 Playground', link: '/js/playground' }
           ]
         }
       ]

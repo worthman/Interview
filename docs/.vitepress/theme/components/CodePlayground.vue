@@ -2,8 +2,8 @@
 import { ref, computed } from 'vue'
 
 const props = defineProps<{
-  /** 语言：python | java */
-  lang: 'python' | 'java'
+  /** 语言：python | java | javascript */
+  lang: 'python' | 'java' | 'javascript'
   /** 初始代码 */
   code: string
   /** 可选标题 */
@@ -12,7 +12,8 @@ const props = defineProps<{
 
 const LANG_CONFIG = {
   python: { compiler: 'python313', label: 'Python 3' },
-  java: { compiler: 'java2102', label: 'Java' }
+  java: { compiler: 'java2102', label: 'Java' },
+  javascript: { compiler: 'v8trunk', label: 'JavaScript' }
 } as const
 
 const config = computed(() => LANG_CONFIG[props.lang])
@@ -151,6 +152,7 @@ async function run() {
 }
 .pg-lang.python { background: #3776ab; }
 .pg-lang.java { background: #e76f00; }
+.pg-lang.javascript { background: #b8a000; }
 
 .pg-title {
   font-size: 13px;

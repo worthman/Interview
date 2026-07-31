@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Interview Hub
   text: 技术面试题知识库
-  tagline: 系统化整理 AI Agent、Python、Java 高频面试题，配套深度解析与代码示例
+  tagline: 系统化整理 AI Agent、Python、Java、JavaScript 高频面试题，配套深度解析与代码示例
   image:
     src: /logo.svg
     alt: Interview Hub
@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: Java 专题
       link: /java/
+    - theme: alt
+      text: JavaScript 专题
+      link: /js/
 
 features:
   - icon: 🤖
@@ -34,6 +37,11 @@ features:
     title: Java 面试题
     details: 深入集合框架、JUC 并发包、JVM 内存模型与垃圾回收、Spring 生态，直击大厂 Java 面试核心。
     link: /java/
+    linkText: 进入专题
+  - icon: 🌟
+    title: JavaScript 面试题
+    details: 覆盖闭包、原型链、this 指向、事件循环与 Promise 异步编程，配套在线 Playground 实时验证输出顺序。
+    link: /js/
     linkText: 进入专题
   - icon: 🔍
     title: 全文搜索
