@@ -92,6 +92,15 @@ git push
 
 ## 八、常见问题（FAQ)
 
+### 0. build 失败：`HttpError: Not Found` / `Get Pages site failed`
+
+`Setup Pages` 步骤查询不到 Pages 站点，说明仓库尚未启用 Pages。两种解法任选其一：
+
+- 本项目已在工作流中为 `actions/configure-pages` 配置 `enablement: true`，重新推送触发即可自动启用；
+- 或手动到 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions** 后重新运行工作流。
+
+注意：免费个人账号的 **私有仓库无法使用 GitHub Pages**，需将仓库设为 Public 或升级付费计划。
+
 ### 1. 页面能打开但样式丢失 / 点击链接 404
 
 `base` 配置与仓库名不匹配。检查 `docs/.vitepress/config.mts` 中的 `base` 是否为 `'/仓库名/'`（前后都要有斜杠）。
