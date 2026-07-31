@@ -1,6 +1,17 @@
 # Python 进阶特性
 
-## 请手写一个装饰器，并解释其原理 <Badge type="danger" text="必考手写" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [请手写一个装饰器，并解释其原理](#q1) | 必考手写 |
+| 2 | [生成器（Generator）是什么？`yield` 的执行流程是怎样的？](#q2) | 必考 |
+| 3 | [什么是上下文管理器？`with` 语句的执行机制是什么？](#q3) | 进阶 |
+| 4 | [什么是元类（Metaclass）？有什么实际应用？](#q4) | 高级 |
+| 5 | [描述符（Descriptor）是什么？property 的原理是什么？](#q5) | 高级 |
+| 6 | [`__new__` 和 `__init__` 的区别？如何实现单例模式？](#q6) | 进阶 |
+
+## 请手写一个装饰器，并解释其原理 <Badge type="danger" text="必考手写" /> {#q1}
 
 ::: details 参考答案
 **原理**：装饰器本质是一个**接收函数并返回新函数的高阶函数**，`@decorator` 只是 `func = decorator(func)` 的语法糖。其能力来源于：函数是一等对象 + 闭包。
@@ -54,7 +65,7 @@ def flaky_api():
 - *类也能做装饰器吗？* → 可以，实现 `__init__`（接收函数）+ `__call__`（执行逻辑）即可。
 :::
 
-## 生成器（Generator）是什么？`yield` 的执行流程是怎样的？ <Badge type="danger" text="必考" />
+## 生成器（Generator）是什么？`yield` 的执行流程是怎样的？ <Badge type="danger" text="必考" /> {#q2}
 
 ::: details 参考答案
 **生成器**是一种**惰性求值的迭代器**：函数体内含有 `yield` 的函数调用后不立即执行，而是返回生成器对象；每次 `next()` 才执行到下一个 `yield` 处暂停，并保留全部局部状态。
@@ -91,7 +102,7 @@ squares_gen = (x * x for x in range(10_000_000))
 **常见追问**：*迭代器和生成器的关系？* → 生成器是迭代器的一种便捷实现；手写迭代器需要实现 `__iter__` 和 `__next__`，生成器自动具备。
 :::
 
-## 什么是上下文管理器？`with` 语句的执行机制是什么？ <Badge type="warning" text="进阶" />
+## 什么是上下文管理器？`with` 语句的执行机制是什么？ <Badge type="warning" text="进阶" /> {#q3}
 
 ::: details 参考答案
 **上下文管理器**是实现了 `__enter__` 和 `__exit__` 协议的对象，`with` 语句保证无论代码块是否抛异常，清理逻辑都会执行。
@@ -139,7 +150,7 @@ def timer():
 **常见追问**：*`__exit__` 返回值的含义？* → 返回真值表示"异常已处理"，`with` 外不再抛出；返回假值（默认 None）则异常继续向外传播。
 :::
 
-## 什么是元类（Metaclass）？有什么实际应用？ <Badge type="danger" text="高级" />
+## 什么是元类（Metaclass）？有什么实际应用？ <Badge type="danger" text="高级" /> {#q4}
 
 ::: details 参考答案
 **元类是"类的类"**：普通对象由类创建，而类本身由元类创建。Python 中默认元类是 `type`。
@@ -179,7 +190,7 @@ Config.TIMEOUT   # 30
 **面试加分点**：引用社区名言"如果你不确定是否需要元类，那你一定不需要"——多数场景可用更简单的 `__init_subclass__`（3.6+）或类装饰器替代。
 :::
 
-## 描述符（Descriptor）是什么？property 的原理是什么？ <Badge type="danger" text="高级" />
+## 描述符（Descriptor）是什么？property 的原理是什么？ <Badge type="danger" text="高级" /> {#q5}
 
 ::: details 参考答案
 **描述符**是实现了 `__get__` / `__set__` / `__delete__` 任一方法的类，当它作为**类属性**存在时，能拦截对实例属性的访问。
@@ -216,7 +227,7 @@ class Order:
 **面试加分点**：指出**函数本身是非数据描述符**（实现了 `__get__`）——这正是"实例调用方法时自动绑定 self"的底层机制：`obj.method` 触发 `function.__get__(obj, cls)` 返回绑定方法。
 :::
 
-## `__new__` 和 `__init__` 的区别？如何实现单例模式？ <Badge type="warning" text="进阶" />
+## `__new__` 和 `__init__` 的区别？如何实现单例模式？ <Badge type="warning" text="进阶" /> {#q6}
 
 ::: details 参考答案
 | 维度 | `__new__` | `__init__` |

@@ -1,6 +1,20 @@
 # Spring 生态
 
-## 什么是 IoC 和 DI？Spring IoC 容器的启动流程是怎样的？ <Badge type="danger" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是 IoC 和 DI？Spring IoC 容器的启动流程是怎样的？](#q1) | 必考 |
+| 2 | [Spring Bean 的生命周期是怎样的？](#q2) | 必考 |
+| 3 | [Spring 如何解决循环依赖？为什么需要三级缓存？](#q3) | 高频 |
+| 4 | [Spring AOP 的原理是什么？JDK 动态代理与 CGLIB 有什么区别？](#q4) | 必考 |
+| 5 | [@Transactional 的传播行为有哪些？事务在哪些情况下会失效？](#q5) | 必考 |
+| 6 | [Spring Boot 自动配置的原理是什么？](#q6) | 高频 |
+| 7 | [简述 SpringMVC 请求处理过程的底层工作机制](#q7) | 必考 |
+| 8 | [MyBatis 如何实现延迟加载？一级、二级缓存的访问顺序是什么？](#q8) | 进阶 |
+| 9 | [说说你对 SpringBoot 外部化配置的理解](#q9) | 进阶 |
+
+## 什么是 IoC 和 DI？Spring IoC 容器的启动流程是怎样的？ <Badge type="danger" text="必考" /> {#q1}
 
 ::: details 参考答案
 **IoC（控制反转）**：对象的创建与依赖关系的管理权从代码本身**反转**给容器——不再 `new` 依赖，而是由容器注入。**DI（依赖注入）**是 IoC 的具体实现方式（构造器注入、Setter 注入、字段注入）。
@@ -25,7 +39,7 @@
 | 字段注入（@Autowired 字段） | 简洁 | 无法脱离容器测试、隐藏依赖关系、不能 final |
 :::
 
-## Spring Bean 的生命周期是怎样的？ <Badge type="danger" text="必考" />
+## Spring Bean 的生命周期是怎样的？ <Badge type="danger" text="必考" /> {#q2}
 
 ::: details 参考答案
 **核心流程**（单例 Bean）：
@@ -49,7 +63,7 @@
 - *prototype Bean 的生命周期？* → 容器只负责创建与注入，**不管理销毁**（不会调用 destroy 回调）。
 :::
 
-## Spring 如何解决循环依赖？为什么需要三级缓存？ <Badge type="danger" text="高频" />
+## Spring 如何解决循环依赖？为什么需要三级缓存？ <Badge type="danger" text="高频" /> {#q3}
 
 ::: details 参考答案
 **循环依赖**：A 依赖 B，B 又依赖 A。Spring **只能解决单例 + 属性注入（Setter/字段）**的循环依赖；构造器循环依赖与 prototype 循环依赖无解（直接抛异常）。
@@ -75,7 +89,7 @@
 **高频追问**：*Spring Boot 2.6+ 默认禁止循环依赖*（`allow-circular-references=false`），官方态度是：循环依赖是设计坏味道，应通过重构（提取第三个类、@Lazy）解决。
 :::
 
-## Spring AOP 的原理是什么？JDK 动态代理与 CGLIB 有什么区别？ <Badge type="danger" text="必考" />
+## Spring AOP 的原理是什么？JDK 动态代理与 CGLIB 有什么区别？ <Badge type="danger" text="必考" /> {#q4}
 
 ::: details 参考答案
 **AOP（面向切面编程）**：将日志、事务、权限等**横切关注点**从业务逻辑中分离，通过**动态代理**在运行时织入。
@@ -111,7 +125,7 @@ public class OrderService {
 4. 未被 Spring 管理的对象（自己 new 的）。
 :::
 
-## @Transactional 的传播行为有哪些？事务在哪些情况下会失效？ <Badge type="danger" text="必考" />
+## @Transactional 的传播行为有哪些？事务在哪些情况下会失效？ <Badge type="danger" text="必考" /> {#q5}
 
 ::: details 参考答案
 **七种传播行为（Propagation）**，重点掌握三个：
@@ -141,7 +155,7 @@ public void transfer(...) { ... }
 ```
 :::
 
-## Spring Boot 自动配置的原理是什么？ <Badge type="danger" text="高频" />
+## Spring Boot 自动配置的原理是什么？ <Badge type="danger" text="高频" /> {#q6}
 
 ::: details 参考答案
 **核心：@SpringBootApplication = 三个注解的组合**：
@@ -167,7 +181,7 @@ public void transfer(...) { ... }
 - *自定义 Starter 怎么做？* → 写自动配置类 + 条件注解 + `AutoConfiguration.imports` 注册文件 + `spring-configuration-metadata` 提示。
 :::
 
-## 简述 SpringMVC 请求处理过程的底层工作机制 <Badge type="danger" text="必考" />
+## 简述 SpringMVC 请求处理过程的底层工作机制 <Badge type="danger" text="必考" /> {#q7}
 
 ::: details 参考答案
 核心：由 **DispatcherServlet（前端控制器）** 统一调度，按"请求 → 查找映射 → 执行处理 → 渲染响应"的标准化流程完成：
@@ -193,7 +207,7 @@ DispatcherServlet（入口，只负责调度）
 - *拦截器在哪里执行？* → `preHandle`（适配器调用前）→ `postHandle`（返回 ModelAndView 后）→ `afterCompletion`（渲染完成后，异常也执行）。
 :::
 
-## MyBatis 如何实现延迟加载？一级、二级缓存的访问顺序是什么？ <Badge type="warning" text="进阶" />
+## MyBatis 如何实现延迟加载？一级、二级缓存的访问顺序是什么？ <Badge type="warning" text="进阶" /> {#q8}
 
 ::: details 参考答案
 **延迟加载（懒加载）**：针对关联查询（一对一/一对多）场景，让关联数据在**真正被使用时**才触发 SQL，减少不必要的数据库交互。
@@ -235,7 +249,7 @@ mybatis:
 - *二级缓存为什么生产慎用？* → 按 namespace 隔离，多表关联查询时另一个 namespace 的更新不会失效本 namespace 缓存，容易读到脏数据；分布式环境下应用多实例缓存不一致，通常用 Redis 等外部缓存替代。
 :::
 
-## 说说你对 SpringBoot 外部化配置的理解 <Badge type="warning" text="进阶" />
+## 说说你对 SpringBoot 外部化配置的理解 <Badge type="warning" text="进阶" /> {#q9}
 
 ::: details 参考答案
 **核心思想**：把配置从代码中抽离到外部文件/环境中，不改代码、不重新打包就能调整运行参数——开发/测试/生产一套代码，切换配置即可适配不同环境。

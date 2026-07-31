@@ -1,6 +1,16 @@
 # Python 并发编程
 
-## 什么是 GIL？它对多线程有什么影响？ <Badge type="danger" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是 GIL？它对多线程有什么影响？](#q1) | 必考 |
+| 2 | [多线程、多进程、协程分别适用什么场景？](#q2) | 必考 |
+| 3 | [asyncio 的事件循环是如何工作的？`async/await` 的原理是什么？](#q3) | 高频 |
+| 4 | [线程安全如何保证？请介绍常用的同步原语](#q4) | 进阶 |
+| 5 | [multiprocessing 中进程间如何通信？](#q5) | 进阶 |
+
+## 什么是 GIL？它对多线程有什么影响？ <Badge type="danger" text="必考" /> {#q1}
 
 ::: details 参考答案
 **GIL（Global Interpreter Lock，全局解释器锁）** 是 CPython 解释器的一把互斥锁，保证**同一时刻只有一个线程执行 Python 字节码**。
@@ -24,7 +34,7 @@
 **常见追问**：*有了 GIL 还需要线程锁吗？* → 需要！GIL 只保证单条字节码原子性，`count += 1` 是多条字节码，仍会产生竞态条件。
 :::
 
-## 多线程、多进程、协程分别适用什么场景？ <Badge type="tip" text="必考" />
+## 多线程、多进程、协程分别适用什么场景？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 | 维度 | 多线程 threading | 多进程 multiprocessing | 协程 asyncio |
@@ -53,7 +63,7 @@ with ProcessPoolExecutor() as pool:
 ```
 :::
 
-## asyncio 的事件循环是如何工作的？`async/await` 的原理是什么？ <Badge type="danger" text="高频" />
+## asyncio 的事件循环是如何工作的？`async/await` 的原理是什么？ <Badge type="danger" text="高频" /> {#q3}
 
 ::: details 参考答案
 **核心模型**：单线程 + 事件循环（Event Loop）+ 协作式调度。
@@ -90,7 +100,7 @@ asyncio.run(main())
 - `asyncio.gather` vs `asyncio.wait` vs 3.11+ 的 `TaskGroup`（结构化并发、异常处理更安全）。
 :::
 
-## 线程安全如何保证？请介绍常用的同步原语 <Badge type="warning" text="进阶" />
+## 线程安全如何保证？请介绍常用的同步原语 <Badge type="warning" text="进阶" /> {#q4}
 
 ::: details 参考答案
 **常用同步原语（threading 模块）**：
@@ -124,7 +134,7 @@ def safe_increment():
 - *`count += 1` 为什么不安全？* → 它由 LOAD/ADD/STORE 多条字节码组成，线程可能在中间被切换。
 :::
 
-## multiprocessing 中进程间如何通信？ <Badge type="warning" text="进阶" />
+## multiprocessing 中进程间如何通信？ <Badge type="warning" text="进阶" /> {#q5}
 
 ::: details 参考答案
 **常用 IPC 方式**：

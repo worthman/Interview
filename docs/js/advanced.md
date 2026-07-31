@@ -1,6 +1,19 @@
 # JavaScript 进阶特性
 
-## 什么是闭包？有哪些应用场景与注意点？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是闭包？有哪些应用场景与注意点？](#q1) | 必考 |
+| 2 | [原型与原型链是什么？`new` 的过程发生了什么？](#q2) | 必考 |
+| 3 | [this 的指向规则有哪些？call/apply/bind 的区别？](#q3) | 必考 |
+| 4 | [手写防抖和节流](#q4) | 高频 |
+| 5 | [ES6+ 有哪些高频考察的新特性？](#q5) | 高频 |
+| 6 | [如何通过原型链实现继承？常见继承方式有哪些？](#q6) | 进阶 |
+| 7 | [什么是函数柯里化？实现原理和应用场景是什么？](#q7) | 进阶 |
+| 8 | [手写 instanceof 运算符](#q8) | 进阶 |
+
+## 什么是闭包？有哪些应用场景与注意点？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 **闭包 = 函数 + 其词法作用域的引用**。内层函数引用了外层函数的变量，即使外层函数已返回，这些变量依然存活。
@@ -28,7 +41,7 @@ next(); // 2 —— count 持续存活
 **常见追问**：*闭包的变量存在栈还是堆？* → 被捕获的变量会被提升到堆上（V8 中存于上下文对象 Context），随闭包生命周期存活。
 :::
 
-## 原型与原型链是什么？`new` 的过程发生了什么？ <Badge type="tip" text="必考" />
+## 原型与原型链是什么？`new` 的过程发生了什么？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 **三个核心概念**：
@@ -59,7 +72,7 @@ function myNew(Ctor, ...args) {
 **常见追问**：*`instanceof` 的原理？* → 沿左操作数的原型链查找，看是否出现右操作数的 `prototype`。
 :::
 
-## this 的指向规则有哪些？call/apply/bind 的区别？ <Badge type="tip" text="必考" />
+## this 的指向规则有哪些？call/apply/bind 的区别？ <Badge type="tip" text="必考" /> {#q3}
 
 ::: details 参考答案
 **this 绑定优先级（从高到低）**：
@@ -90,7 +103,7 @@ setTimeout(obj.getName); // 同理丢失
 **常见追问**：*手写 `bind`？* → 返回闭包函数，内部用 `apply` 绑定；注意支持 `new`（`this instanceof` 判断）与参数合并。
 :::
 
-## 手写防抖和节流 <Badge type="tip" text="高频" />
+## 手写防抖和节流 <Badge type="tip" text="高频" /> {#q4}
 
 ::: details 参考答案
 - **防抖（debounce）**：事件停止触发 N 毫秒后才执行，重复触发会**重置计时**。适合搜索联想、窗口 resize；
@@ -122,7 +135,7 @@ function throttle(fn, interval) {
 - *节流的定时器版与时间戳版区别？* → 时间戳版首次立即触发但停止后不再执行；定时器版首次延迟但保证最后一次执行；工业级实现两者结合。
 :::
 
-## ES6+ 有哪些高频考察的新特性？ <Badge type="tip" text="高频" />
+## ES6+ 有哪些高频考察的新特性？ <Badge type="tip" text="高频" /> {#q5}
 
 ::: details 参考答案
 **必须熟练的**：
@@ -141,7 +154,7 @@ function throttle(fn, interval) {
 3. ESM 自带严格模式且顶层 `this` 为 `undefined`。
 :::
 
-## 如何通过原型链实现继承？常见继承方式有哪些？ <Badge type="warning" text="进阶" />
+## 如何通过原型链实现继承？常见继承方式有哪些？ <Badge type="warning" text="进阶" /> {#q6}
 
 ::: details 参考答案
 原型链继承的核心：**让子类的原型对象指向父类实例**，子类实例就能顺着原型链访问到父类的属性和方法。
@@ -177,7 +190,7 @@ Child.prototype.constructor = Child;               // 修复 constructor 指向
 **常见追问**：*ES6 `class extends` 和寄生组合式继承的关系？* → `extends` 是语法糖，底层同样基于原型链；区别在于 class 子类必须先 `super()` 才能用 `this`（先创建父类实例再修饰），且 class 能正确继承内置对象（如 Array）。
 :::
 
-## 什么是函数柯里化？实现原理和应用场景是什么？ <Badge type="warning" text="进阶" />
+## 什么是函数柯里化？实现原理和应用场景是什么？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 **柯里化（Currying）**是把接受多个参数的函数转换成一系列接受单个（或部分）参数的函数的技术。核心原理：**利用闭包保存每次传入的参数，不断返回新函数，直到参数收集完成后再统一执行原函数**。
@@ -208,7 +221,7 @@ curriedAdd(1, 2)(3);   // 6
 **常见追问**：*柯里化和偏函数（Partial Application）的区别？* → 柯里化是"多参 → 一系列单参"的彻底拆解；偏函数是一次性固定部分参数返回新函数（如 `fn.bind(null, a)`），只拆一次。
 :::
 
-## 手写 instanceof 运算符 <Badge type="warning" text="进阶" />
+## 手写 instanceof 运算符 <Badge type="warning" text="进阶" /> {#q8}
 
 ::: details 参考答案
 `instanceof` 的本质：**沿着对象的原型链向上查找，判断构造函数的 `prototype` 是否出现在链上**，找到返回 `true`，查到原型链顶端（`null`）仍未找到则返回 `false`。

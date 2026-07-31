@@ -1,6 +1,19 @@
 # JVM 虚拟机
 
-## JVM 运行时内存区域是如何划分的？ <Badge type="danger" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [JVM 运行时内存区域是如何划分的？](#q1) | 必考 |
+| 2 | [如何判断对象可以被回收？常见垃圾回收算法有哪些？](#q2) | 必考 |
+| 3 | [G1 和 ZGC 垃圾收集器的原理与特点？](#q3) | 高频 |
+| 4 | [类加载过程是怎样的？什么是双亲委派模型？](#q4) | 必考 |
+| 5 | [线上 CPU 飙高 / 内存溢出（OOM）如何排查？](#q5) | 实战必考 |
+| 6 | [什么是三色标记？多标和漏标问题如何解决？](#q6) | 必考 |
+| 7 | [什么是 JIT 即时编译？栈上替换（OSR）是怎么回事？](#q7) | 进阶 |
+| 8 | [说说你对 CMS 垃圾回收器的理解](#q8) | 进阶 |
+
+## JVM 运行时内存区域是如何划分的？ <Badge type="danger" text="必考" /> {#q1}
 
 ::: details 参考答案
 按《JVM 规范》分为五大区域：
@@ -21,7 +34,7 @@
 - *直接内存？* → NIO 的 DirectByteBuffer 使用堆外内存，不受堆大小限制但受 `-XX:MaxDirectMemorySize` 约束，也会 OOM。
 :::
 
-## 如何判断对象可以被回收？常见垃圾回收算法有哪些？ <Badge type="tip" text="必考" />
+## 如何判断对象可以被回收？常见垃圾回收算法有哪些？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 **对象存活判定**：
@@ -47,7 +60,7 @@
 **分代收集理论**：绝大多数对象朝生夕灭（新生代用复制算法），熬过多次 GC 的对象长期存活（老年代用标记-清除/整理）——对象经历 15 次 Minor GC（默认）晋升老年代，大对象直接进入老年代。
 :::
 
-## G1 和 ZGC 垃圾收集器的原理与特点？ <Badge type="danger" text="高频" />
+## G1 和 ZGC 垃圾收集器的原理与特点？ <Badge type="danger" text="高频" /> {#q3}
 
 ::: details 参考答案
 **G1（Garbage-First，JDK 9+ 默认）**：
@@ -70,7 +83,7 @@
 - 小堆、吞吐优先的批处理 → Parallel GC。
 :::
 
-## 类加载过程是怎样的？什么是双亲委派模型？ <Badge type="danger" text="必考" />
+## 类加载过程是怎样的？什么是双亲委派模型？ <Badge type="danger" text="必考" /> {#q4}
 
 ::: details 参考答案
 **类加载五阶段**：
@@ -104,7 +117,7 @@ Application ClassLoader（classpath）
 - **热部署/模块隔离**：Tomcat 为每个 Web 应用配独立 WebappClassLoader（优先自己加载，隔离不同应用的同名类）；OSGi、Arthas 热更新。
 :::
 
-## 线上 CPU 飙高 / 内存溢出（OOM）如何排查？ <Badge type="danger" text="实战必考" />
+## 线上 CPU 飙高 / 内存溢出（OOM）如何排查？ <Badge type="danger" text="实战必考" /> {#q5}
 
 ::: details 参考答案
 **CPU 飙高排查（经典四步法）**：
@@ -151,7 +164,7 @@ jmap -histo:live <pid> | head -20   # 存活对象直方图，看哪个类实例
 **面试加分点**：提及现代工具 **Arthas**（`thread -n 3` 一条命令搞定 CPU 排查、`heapdump`、`watch` 观测方法出入参）与 JFR（Java Flight Recorder）低开销的生产环境持续剖析。
 :::
 
-## 什么是三色标记？多标和漏标问题如何解决？ <Badge type="danger" text="必考" />
+## 什么是三色标记？多标和漏标问题如何解决？ <Badge type="danger" text="必考" /> {#q6}
 
 ::: details 参考答案
 **三色标记**是并发垃圾回收器（CMS、G1 等）标记存活对象的核心算法，把对象分为三色：
@@ -182,7 +195,7 @@ jmap -histo:live <pid> | head -20   # 存活对象直方图，看哪个类实例
 **面试加分点**：对比两方案取舍——增量更新需要重新扫描黑色对象（重新标记阶段 STW 更长）；SATB 标记更快但产生更多浮动垃圾，G1 选择 SATB 正是为了可预测的短停顿。
 :::
 
-## 什么是 JIT 即时编译？栈上替换（OSR）是怎么回事？ <Badge type="warning" text="进阶" />
+## 什么是 JIT 即时编译？栈上替换（OSR）是怎么回事？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 **JIT（Just-In-Time）即时编译**是介于解释执行和静态编译之间的优化技术：程序启动初期先解释执行快速启动，同时统计代码执行频率，当某段代码（热点方法、循环体）被判定为**热点代码**时，在运行时将其编译为机器码并缓存，后续直接执行机器码，大幅提升性能。
@@ -202,7 +215,7 @@ jmap -histo:live <pid> | head -20   # 存活对象直方图，看哪个类实例
 **常见追问**：*JIT 一定划算吗？* → 编译本身占用 CPU/内存，只有执行频率足够高、收益超过编译开销才触发；另外激进优化（如基于假设的内联）可能因假设失效发生**退优化（Deoptimization）**，回退到解释执行。
 :::
 
-## 说说你对 CMS 垃圾回收器的理解 <Badge type="warning" text="进阶" />
+## 说说你对 CMS 垃圾回收器的理解 <Badge type="warning" text="进阶" /> {#q8}
 
 ::: details 参考答案
 **CMS（Concurrent Mark Sweep）**是以**获取最短回收停顿时间**为目标的并发老年代回收器，适用于响应时间敏感的 Web 服务。

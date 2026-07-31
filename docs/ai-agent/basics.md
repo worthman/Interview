@@ -1,6 +1,23 @@
 # Agent 基础概念
 
-## 什么是 AI Agent？它与普通的 LLM 应用有什么区别？ <Badge type="tip" text="基础" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是 AI Agent？它与普通的 LLM 应用有什么区别？](#q1) | 基础 |
+| 2 | [请解释 ReAct 模式的工作原理](#q2) | 进阶 |
+| 3 | [Agent 的记忆机制是如何设计的？短期记忆和长期记忆有什么区别？](#q3) | 进阶 |
+| 4 | [什么是 Function Calling（工具调用）？其完整流程是怎样的？](#q4) | 基础 |
+| 5 | [什么是 MCP（Model Context Protocol）？它解决了什么问题？](#q5) | 高频热点 |
+| 6 | [多 Agent 系统（Multi-Agent）有哪些常见的协作模式？](#q6) | 高频热点 |
+| 7 | [如何评估一个 Agent 系统的效果？](#q7) | 进阶 |
+| 8 | [Agent 安全有哪些常见风险？如何设计护栏（Guardrails）？](#q8) | 进阶 |
+| 9 | [Agent 和 Workflow 的区别是什么？什么场景不适合用 Agent？](#q9) | 基础 |
+| 10 | [Agent Loop 最大的风险是什么？如何防止无限循环？](#q10) | 进阶 |
+| 11 | [什么场景必须加 Human-in-the-Loop（人工确认）？](#q11) | 进阶 |
+| 12 | [如何设计一个好的工具（Tool Schema）？为什么要做权限分级？](#q12) | 进阶 |
+
+## 什么是 AI Agent？它与普通的 LLM 应用有什么区别？ <Badge type="tip" text="基础" /> {#q1}
 
 ::: details 参考答案
 **AI Agent（智能体）** 是一种能够感知环境、自主规划并采取行动以达成目标的智能系统。以 LLM 为"大脑"的 Agent 通常包含四大核心组件：
@@ -20,7 +37,7 @@
 | 自主性 | 无 | 可自主决策下一步行动 |
 :::
 
-## 请解释 ReAct 模式的工作原理 <Badge type="warning" text="进阶" />
+## 请解释 ReAct 模式的工作原理 <Badge type="warning" text="进阶" /> {#q2}
 
 ::: details 参考答案
 **ReAct（Reasoning + Acting）** 是最经典的 Agent 推理范式，由论文《ReAct: Synergizing Reasoning and Acting in Language Models》提出。
@@ -45,7 +62,7 @@ Final Answer: 今天北京天气晴朗，气温 18~26°C，空气质量优，非
 - 容易陷入循环（反复执行相似动作），工程上需要设置最大迭代次数与循环检测。
 :::
 
-## Agent 的记忆机制是如何设计的？短期记忆和长期记忆有什么区别？ <Badge type="warning" text="进阶" />
+## Agent 的记忆机制是如何设计的？短期记忆和长期记忆有什么区别？ <Badge type="warning" text="进阶" /> {#q3}
 
 ::: details 参考答案
 **短期记忆（Short-term Memory）**：
@@ -78,7 +95,7 @@ LLM 推理 ──→ 回复用户
 **面试加分点**：提及记忆的"遗忘"与"更新"机制——如基于时间衰减的权重、记忆去重与冲突消解（新旧信息矛盾时以最新验证信息为准）。
 :::
 
-## 什么是 Function Calling（工具调用）？其完整流程是怎样的？ <Badge type="tip" text="基础" />
+## 什么是 Function Calling（工具调用）？其完整流程是怎样的？ <Badge type="tip" text="基础" /> {#q4}
 
 ::: details 参考答案
 **Function Calling** 是让 LLM 以结构化方式调用外部函数/API 的机制。模型本身**不执行**函数，只负责决策"调用哪个函数、传什么参数"。
@@ -113,7 +130,7 @@ tools = [{
 - *多个工具如何选择？* → 依赖高质量的函数 description；工具过多时可先做工具检索（Tool RAG）再注入候选子集。
 :::
 
-## 什么是 MCP（Model Context Protocol）？它解决了什么问题？ <Badge type="danger" text="高频热点" />
+## 什么是 MCP（Model Context Protocol）？它解决了什么问题？ <Badge type="danger" text="高频热点" /> {#q5}
 
 ::: details 参考答案
 **MCP（Model Context Protocol）** 是 Anthropic 于 2024 年底开源的标准协议，用于规范 LLM 应用与外部数据源/工具之间的连接方式，被称为"AI 应用的 USB-C 接口"。
@@ -138,7 +155,7 @@ tools = [{
 传输层支持 stdio（本地进程）与 Streamable HTTP（远程服务）。
 :::
 
-## 多 Agent 系统（Multi-Agent）有哪些常见的协作模式？ <Badge type="danger" text="高频热点" />
+## 多 Agent 系统（Multi-Agent）有哪些常见的协作模式？ <Badge type="danger" text="高频热点" /> {#q6}
 
 ::: details 参考答案
 常见协作模式有四种：
@@ -164,7 +181,7 @@ tools = [{
 - 提及上下文隔离的价值：每个子 Agent 拥有独立上下文窗口，可避免单一上下文被撑爆。
 :::
 
-## 如何评估一个 Agent 系统的效果？ <Badge type="warning" text="进阶" />
+## 如何评估一个 Agent 系统的效果？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面展开：
@@ -190,7 +207,7 @@ Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面
 **面试加分点**：强调"评测集要来自真实失败案例的持续回流"——线上 badcase 沉淀为回归测试用例，形成评估飞轮。
 :::
 
-## Agent 安全有哪些常见风险？如何设计护栏（Guardrails）？ <Badge type="warning" text="进阶" />
+## Agent 安全有哪些常见风险？如何设计护栏（Guardrails）？ <Badge type="warning" text="进阶" /> {#q8}
 
 ::: details 参考答案
 **常见风险**：
@@ -213,7 +230,7 @@ Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面
 **面试加分点**：提及"间接提示词注入"是 Agent 特有的攻击面——Agent 读取的网页、邮件、文档都可能藏有恶意指令，因此**凡是来自外部的内容都应视为数据而非指令**。
 :::
 
-## Agent 和 Workflow 的区别是什么？什么场景不适合用 Agent？ <Badge type="tip" text="基础" />
+## Agent 和 Workflow 的区别是什么？什么场景不适合用 Agent？ <Badge type="tip" text="基础" /> {#q9}
 
 ::: details 参考答案
 **核心区别**：控制权在谁手里。
@@ -230,7 +247,7 @@ Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面
 **判断标准（面试可直接引用）**：这件事到底需要**动态决策**，还是只是**流程自动化**？生产环境中常见的成熟形态是：**Workflow 做骨架，Agent 做局部高自由度决策**，两者并不互斥。
 :::
 
-## Agent Loop 最大的风险是什么？如何防止无限循环？ <Badge type="warning" text="进阶" />
+## Agent Loop 最大的风险是什么？如何防止无限循环？ <Badge type="warning" text="进阶" /> {#q10}
 
 ::: details 参考答案
 **最大风险**不是"回答错一句话"，而是 Agent 在**错误前提下持续做错事**：
@@ -249,7 +266,7 @@ Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面
 **面试加分点**：智能体不是越"自主"越好，而是越**可控**越好——评价 Agent 系统成熟度的标志之一就是它的终止条件设计是否完善。
 :::
 
-## 什么场景必须加 Human-in-the-Loop（人工确认）？ <Badge type="warning" text="进阶" />
+## 什么场景必须加 Human-in-the-Loop（人工确认）？ <Badge type="warning" text="进阶" /> {#q11}
 
 ::: details 参考答案
 **判断原则**：错误成本高且不可逆的动作，不能只靠模型的概率判断。
@@ -268,7 +285,7 @@ Agent 评估（Agent Evals）是工程落地的关键环节，可从四个层面
 **面试加分点**：人审不是为了削弱智能体，而是把**不可逆风险拦在系统外面**；同时人工接管率本身也是衡量 Agent 质量的核心业务指标。
 :::
 
-## 如何设计一个好的工具（Tool Schema）？为什么要做权限分级？ <Badge type="warning" text="进阶" />
+## 如何设计一个好的工具（Tool Schema）？为什么要做权限分级？ <Badge type="warning" text="进阶" /> {#q12}
 
 ::: details 参考答案
 **Schema 设计四原则**：

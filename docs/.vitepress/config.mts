@@ -45,6 +45,15 @@ export default defineConfig({
             { text: 'RAG 检索增强生成', link: '/ai-agent/rag' },
             { text: 'Agent 框架与工程实践', link: '/ai-agent/frameworks' }
           ]
+        },
+        {
+          text: '资源导航',
+          items: [
+            { text: '🔥 高频面试题 TOP 20', link: '/ai-agent/hot-questions' },
+            { text: '🔗 官方地址导航', link: '/ai-agent/official' },
+            { text: '📚 学习资料推荐', link: '/ai-agent/resources' },
+            { text: '🌟 精选开源项目', link: '/ai-agent/projects' }
+          ]
         }
       ],
       '/python/': [
@@ -57,6 +66,15 @@ export default defineConfig({
             { text: '并发编程', link: '/python/concurrency' },
             { text: 'Web 开发与框架', link: '/python/web' },
             { text: '🧪 在线演示 Playground', link: '/python/playground' }
+          ]
+        },
+        {
+          text: '资源导航',
+          items: [
+            { text: '🔥 高频面试题 TOP 20', link: '/python/hot-questions' },
+            { text: '🔗 官方地址导航', link: '/python/official' },
+            { text: '📚 学习资料推荐', link: '/python/resources' },
+            { text: '🌟 精选开源项目', link: '/python/projects' }
           ]
         }
       ],
@@ -72,6 +90,15 @@ export default defineConfig({
             { text: 'Spring 生态', link: '/java/spring' },
             { text: '🧪 在线演示 Playground', link: '/java/playground' }
           ]
+        },
+        {
+          text: '资源导航',
+          items: [
+            { text: '🔥 高频面试题 TOP 20', link: '/java/hot-questions' },
+            { text: '🔗 官方地址导航', link: '/java/official' },
+            { text: '📚 学习资料推荐', link: '/java/resources' },
+            { text: '🌟 精选开源项目', link: '/java/projects' }
+          ]
         }
       ],
       '/js/': [
@@ -83,6 +110,15 @@ export default defineConfig({
             { text: '进阶特性', link: '/js/advanced' },
             { text: '异步编程', link: '/js/async' },
             { text: '🧪 在线演示 Playground', link: '/js/playground' }
+          ]
+        },
+        {
+          text: '资源导航',
+          items: [
+            { text: '🔥 高频面试题 TOP 20', link: '/js/hot-questions' },
+            { text: '🔗 官方地址导航', link: '/js/official' },
+            { text: '📚 学习资料推荐', link: '/js/resources' },
+            { text: '🌟 精选开源项目', link: '/js/projects' }
           ]
         }
       ]

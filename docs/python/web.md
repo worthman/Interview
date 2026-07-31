@@ -1,6 +1,17 @@
 # Python Web 开发与框架
 
-## Django、Flask、FastAPI 三大框架如何选型？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [Django、Flask、FastAPI 三大框架如何选型？](#q1) | 必考 |
+| 2 | [WSGI 和 ASGI 有什么区别？](#q2) | 进阶 |
+| 3 | [FastAPI 的依赖注入（Depends）是如何工作的？有什么好处？](#q3) | 进阶 |
+| 4 | [ORM 的 N+1 查询问题是什么？如何解决？](#q4) | 高频 |
+| 5 | [什么是 Pydantic？它在 FastAPI 中扮演什么角色？](#q5) | 基础 |
+| 6 | [如何设计一个高并发的 Python Web 服务？](#q6) | 系统设计 |
+
+## Django、Flask、FastAPI 三大框架如何选型？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 | 维度 | Django | Flask | FastAPI |
@@ -19,7 +30,7 @@
 **面试加分点**：FastAPI 的三大卖点——Pydantic 类型校验（请求/响应自动验证与序列化）、自动生成 OpenAPI/Swagger 文档、依赖注入系统（Depends）。
 :::
 
-## WSGI 和 ASGI 有什么区别？ <Badge type="warning" text="进阶" />
+## WSGI 和 ASGI 有什么区别？ <Badge type="warning" text="进阶" /> {#q2}
 
 ::: details 参考答案
 两者都是 Python Web 服务器与应用之间的**接口规范**：
@@ -43,7 +54,7 @@ gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000
 ```
 :::
 
-## FastAPI 的依赖注入（Depends）是如何工作的？有什么好处？ <Badge type="warning" text="进阶" />
+## FastAPI 的依赖注入（Depends）是如何工作的？有什么好处？ <Badge type="warning" text="进阶" /> {#q3}
 
 ::: details 参考答案
 **工作机制**：路径操作函数的参数用 `Depends(callable)` 声明依赖，FastAPI 在处理请求时自动解析依赖树——先执行依赖函数（可嵌套），将返回值注入到处理函数。
@@ -80,7 +91,7 @@ async def list_orders(user=Depends(get_current_user), db=Depends(get_db)):
 4. **层级缓存**：同一请求中相同依赖默认只执行一次（`use_cache=True`）。
 :::
 
-## ORM 的 N+1 查询问题是什么？如何解决？ <Badge type="danger" text="高频" />
+## ORM 的 N+1 查询问题是什么？如何解决？ <Badge type="danger" text="高频" /> {#q4}
 
 ::: details 参考答案
 **问题描述**：查询 N 条主记录后，遍历访问其关联对象时，ORM 惰性加载导致**每条记录再触发一次 SQL**，总计 1 + N 条查询。
@@ -119,7 +130,7 @@ stmt = select(Order).options(selectinload(Order.items))
 - `select_related`（JOIN，单条 SQL，适合一对一）与 `prefetch_related`（两条 SQL，适合一对多/多对多）的本质区别要能讲清。
 :::
 
-## 什么是 Pydantic？它在 FastAPI 中扮演什么角色？ <Badge type="tip" text="基础" />
+## 什么是 Pydantic？它在 FastAPI 中扮演什么角色？ <Badge type="tip" text="基础" /> {#q5}
 
 ::: details 参考答案
 **Pydantic** 是基于 Python 类型注解的**数据校验与序列化库**（v2 核心用 Rust 重写，性能大幅提升）。
@@ -154,7 +165,7 @@ user.model_dump_json()   # 转 JSON 字符串
 **面试加分点**：Pydantic 也是 LLM 结构化输出的事实标准——OpenAI/LangChain 的 Structured Output 直接用 Pydantic 模型定义 Schema。
 :::
 
-## 如何设计一个高并发的 Python Web 服务？ <Badge type="danger" text="系统设计" />
+## 如何设计一个高并发的 Python Web 服务？ <Badge type="danger" text="系统设计" /> {#q6}
 
 ::: details 参考答案
 可以分层作答：

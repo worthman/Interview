@@ -1,6 +1,20 @@
 # JavaScript 语言基础
 
-## `==` 和 `===` 的区别？隐式转换规则是什么？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [`==` 和 `===` 的区别？隐式转换规则是什么？](#q1) | 必考 |
+| 2 | [`var`、`let`、`const` 的区别？什么是变量提升与暂时性死区？](#q2) | 必考 |
+| 3 | [JavaScript 有哪些数据类型？如何精确判断类型？](#q3) | 基础 |
+| 4 | [深拷贝和浅拷贝的区别？如何实现深拷贝？](#q4) | 必考 |
+| 5 | [箭头函数与普通函数的区别？](#q5) | 高频 |
+| 6 | [什么是作用域？什么是作用域链？](#q6) | 基础 |
+| 7 | [什么是执行上下文和调用栈？](#q7) | 进阶 |
+| 8 | [数组常用高阶函数有哪些？map、filter、reduce 的原理和用法？](#q8) | 基础 |
+| 9 | [什么是内存泄漏？常见内存泄漏场景有哪些？](#q9) | 进阶 |
+
+## `==` 和 `===` 的区别？隐式转换规则是什么？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 - **`===`（严格相等）**：类型不同直接返回 `false`，不做任何转换；
@@ -27,7 +41,7 @@ null == 0      // false  null 只等于 undefined
 - *`Object.is` 与 `===` 的区别？* → `Object.is(NaN, NaN)` 为 `true`，`Object.is(+0, -0)` 为 `false`。
 :::
 
-## `var`、`let`、`const` 的区别？什么是变量提升与暂时性死区？ <Badge type="tip" text="必考" />
+## `var`、`let`、`const` 的区别？什么是变量提升与暂时性死区？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 | 特性 | `var` | `let` | `const` |
@@ -62,7 +76,7 @@ for (let j = 0; j < 3; j++) {
 **常见追问**：*`const` 声明的对象能修改属性吗？* → 能，`const` 只保证引用不变，不冻结对象；需要不可变用 `Object.freeze()`（浅冻结）。
 :::
 
-## JavaScript 有哪些数据类型？如何精确判断类型？ <Badge type="tip" text="基础" />
+## JavaScript 有哪些数据类型？如何精确判断类型？ <Badge type="tip" text="基础" /> {#q3}
 
 ::: details 参考答案
 **8 种类型**：
@@ -87,7 +101,7 @@ Object.prototype.toString.call(/a/)    // '[object RegExp]'
 **常见追问**：*`0.1 + 0.2 === 0.3`？* → `false`，IEEE 754 双精度浮点误差；比较用 `Math.abs(a - b) < Number.EPSILON`，金额运算用整数分或 `BigInt`。
 :::
 
-## 深拷贝和浅拷贝的区别？如何实现深拷贝？ <Badge type="tip" text="必考" />
+## 深拷贝和浅拷贝的区别？如何实现深拷贝？ <Badge type="tip" text="必考" /> {#q4}
 
 ::: details 参考答案
 - **浅拷贝**：只复制第一层，嵌套对象仍共享引用。常见：`Object.assign()`、展开运算符 `{...obj}`、`Array.prototype.slice()`；
@@ -120,7 +134,7 @@ function deepClone(target, map = new WeakMap()) {
 ```
 :::
 
-## 箭头函数与普通函数的区别？ <Badge type="tip" text="高频" />
+## 箭头函数与普通函数的区别？ <Badge type="tip" text="高频" /> {#q5}
 
 ::: details 参考答案
 1. **没有自己的 `this`**：继承定义时所在词法作用域的 `this`，且无法被 `call`/`apply`/`bind` 改变；
@@ -140,7 +154,7 @@ const obj = {
 **常见追问**：*什么场景不能用箭头函数？* → 对象方法、原型方法、DOM 事件处理器（需要 `this` 指向元素）、构造函数。
 :::
 
-## 什么是作用域？什么是作用域链？ <Badge type="tip" text="基础" />
+## 什么是作用域？什么是作用域链？ <Badge type="tip" text="基础" /> {#q6}
 
 ::: details 参考答案
 **作用域**是变量和函数可被访问的范围，决定了代码块中变量的可见性。JavaScript 中主要有三种：
@@ -171,7 +185,7 @@ function outer() {
 **常见追问**：*作用域链是什么时候确定的？* → 函数**定义时**就确定了（词法作用域/静态作用域），与调用位置无关——这也是闭包能记住定义时环境的原因。
 :::
 
-## 什么是执行上下文和调用栈？ <Badge type="warning" text="进阶" />
+## 什么是执行上下文和调用栈？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 **执行上下文（Execution Context）**是 JS 代码执行时的环境，包含变量/函数声明、作用域链和 `this` 指向等信息，是 JS 引擎管理代码执行的基本机制。共三类：
@@ -196,7 +210,7 @@ function outer() {
 **常见追问**：*递归太深会发生什么？* → 栈溢出（`Maximum call stack size exceeded`），可用尾递归优化思路改写为循环，或用 `setTimeout`/分批处理拆解调用深度。
 :::
 
-## 数组常用高阶函数有哪些？map、filter、reduce 的原理和用法？ <Badge type="tip" text="基础" />
+## 数组常用高阶函数有哪些？map、filter、reduce 的原理和用法？ <Badge type="tip" text="基础" /> {#q8}
 
 ::: details 参考答案
 常用高阶函数：`map`、`filter`、`reduce`、`forEach`、`find`、`findIndex`、`some`、`every`——它们都接收回调函数作为参数。
@@ -228,7 +242,7 @@ const count = ['a', 'b', 'a'].reduce((acc, k) => {
 **常见追问**：*`map` 和 `forEach` 的区别？* → `map` 返回新数组可链式调用，`forEach` 返回 `undefined` 仅做遍历；两者都无法用 `break` 提前终止（需要提前终止用 `some`/`every` 或 `for...of`）。
 :::
 
-## 什么是内存泄漏？常见内存泄漏场景有哪些？ <Badge type="warning" text="进阶" />
+## 什么是内存泄漏？常见内存泄漏场景有哪些？ <Badge type="warning" text="进阶" /> {#q9}
 
 ::: details 参考答案
 **内存泄漏**是指已经不再使用的内存没有被正常释放，导致内存占用持续增长，最终造成页面卡顿甚至崩溃。

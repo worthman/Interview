@@ -1,6 +1,18 @@
 # Python 语言基础
 
-## 深拷贝和浅拷贝的区别是什么？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [深拷贝和浅拷贝的区别是什么？](#q1) | 必考 |
+| 2 | [Python 中可变对象与不可变对象有哪些？函数参数传递是值传递还是引用传递？](#q2) | 必考 |
+| 3 | [`is` 和 `==` 的区别？为什么 `256 is 256` 为 True 而大整数可能为 False？](#q3) | 基础 |
+| 4 | [Python 的 LEGB 作用域规则是什么？`global` 和 `nonlocal` 有什么区别？](#q4) | 进阶 |
+| 5 | [list 和 tuple 的区别？dict 的底层实现原理是什么？](#q5) | 进阶 |
+| 6 | [`*args` 和 `**kwargs` 是什么？函数参数的完整顺序是怎样的？](#q6) | 基础 |
+| 7 | [Python 的垃圾回收机制是怎样的？](#q7) | 进阶 |
+
+## 深拷贝和浅拷贝的区别是什么？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 - **浅拷贝（`copy.copy()`）**：创建新对象，但内部元素仍是对原对象中元素的**引用**；
@@ -24,7 +36,7 @@ print(c)  # [1, [2, 3]]    —— 完全独立
 - *深拷贝如何处理循环引用？* → `deepcopy` 内部用 memo 字典记录已拷贝对象，避免无限递归。
 :::
 
-## Python 中可变对象与不可变对象有哪些？函数参数传递是值传递还是引用传递？ <Badge type="tip" text="必考" />
+## Python 中可变对象与不可变对象有哪些？函数参数传递是值传递还是引用传递？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 **分类**：
@@ -66,7 +78,7 @@ def good(item, result=None):  # 正确写法
 ```
 :::
 
-## `is` 和 `==` 的区别？为什么 `256 is 256` 为 True 而大整数可能为 False？ <Badge type="tip" text="基础" />
+## `is` 和 `==` 的区别？为什么 `256 is 256` 为 True 而大整数可能为 False？ <Badge type="tip" text="基础" /> {#q3}
 
 ::: details 参考答案
 - **`==`**：比较**值**是否相等，调用 `__eq__` 方法；
@@ -89,7 +101,7 @@ x is y   # 交互式环境下通常为 False（各自新建对象）
 **结论**：判断值用 `==`；`is` 只应该用于与单例比较，如 `x is None`、`x is True`。
 :::
 
-## Python 的 LEGB 作用域规则是什么？`global` 和 `nonlocal` 有什么区别？ <Badge type="warning" text="进阶" />
+## Python 的 LEGB 作用域规则是什么？`global` 和 `nonlocal` 有什么区别？ <Badge type="warning" text="进阶" /> {#q4}
 
 ::: details 参考答案
 **LEGB** 是名字查找的顺序：
@@ -128,7 +140,7 @@ def f():
 ```
 :::
 
-## list 和 tuple 的区别？dict 的底层实现原理是什么？ <Badge type="warning" text="进阶" />
+## list 和 tuple 的区别？dict 的底层实现原理是什么？ <Badge type="warning" text="进阶" /> {#q5}
 
 ::: details 参考答案
 **list vs tuple**：
@@ -152,7 +164,7 @@ def f():
 - *set 的实现？* → 同样是哈希表，只存 key 不存 value。
 :::
 
-## `*args` 和 `**kwargs` 是什么？函数参数的完整顺序是怎样的？ <Badge type="tip" text="基础" />
+## `*args` 和 `**kwargs` 是什么？函数参数的完整顺序是怎样的？ <Badge type="tip" text="基础" /> {#q6}
 
 ::: details 参考答案
 - **`*args`**：接收多余的**位置参数**，打包为 tuple；
@@ -183,7 +195,7 @@ add(**{'a': 1, 'b': 2, 'c': 3})  # 字典解包为关键字参数
 **常见追问**：*装饰器为什么普遍使用 `(*args, **kwargs)`？* → 为了透明转发任意签名的被装饰函数的所有参数。
 :::
 
-## Python 的垃圾回收机制是怎样的？ <Badge type="warning" text="进阶" />
+## Python 的垃圾回收机制是怎样的？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 CPython 采用 **引用计数为主 + 分代垃圾回收为辅** 的策略：

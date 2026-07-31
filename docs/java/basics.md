@@ -1,6 +1,17 @@
 # Java 语言基础
 
-## == 和 equals() 的区别？为什么重写 equals() 必须重写 hashCode()？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [== 和 equals() 的区别？为什么重写 equals() 必须重写 hashCode()？](#q1) | 必考 |
+| 2 | [String、StringBuilder、StringBuffer 的区别？String 为什么设计为不可变？](#q2) | 必考 |
+| 3 | [Java 异常体系是怎样的？Checked 和 Unchecked 异常有什么区别？](#q3) | 基础 |
+| 4 | [泛型擦除是什么？为什么 Java 泛型不支持基本类型？](#q4) | 进阶 |
+| 5 | [接口和抽象类的区别？什么时候用哪个？](#q5) | 基础 |
+| 6 | [JDK 8 → 21 有哪些重要新特性？](#q6) | 高频 |
+
+## == 和 equals() 的区别？为什么重写 equals() 必须重写 hashCode()？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 **== 与 equals 的区别**：
@@ -34,7 +45,7 @@ HashMap 查找流程是"先按 hashCode 定位桶，再在桶内用 equals 精�
 - *实践建议？* → 用 IDE 生成 / `Objects.hash()` / Lombok `@EqualsAndHashCode` / **record 类型自动生成**（JDK 16+ 推荐）。
 :::
 
-## String、StringBuilder、StringBuffer 的区别？String 为什么设计为不可变？ <Badge type="tip" text="必考" />
+## String、StringBuilder、StringBuffer 的区别？String 为什么设计为不可变？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 | 类 | 可变性 | 线程安全 | 适用场景 |
@@ -57,7 +68,7 @@ HashMap 查找流程是"先按 hashCode 定位桶，再在桶内用 equals 精�
 - *`intern()` 的作用？* → 将字符串放入/引用常量池，可用于大量重复字符串的内存优化。
 :::
 
-## Java 异常体系是怎样的？Checked 和 Unchecked 异常有什么区别？ <Badge type="tip" text="基础" />
+## Java 异常体系是怎样的？Checked 和 Unchecked 异常有什么区别？ <Badge type="tip" text="基础" /> {#q3}
 
 ::: details 参考答案
 **异常体系结构**：
@@ -87,7 +98,7 @@ Throwable
 **常见追问**：*finally 一定执行吗？* → 除非 JVM 退出（`System.exit`）或线程被杀；*finally 中 return 会怎样？* → 覆盖 try 中的返回值并吞掉异常，严禁这样写。
 :::
 
-## 泛型擦除是什么？为什么 Java 泛型不支持基本类型？ <Badge type="warning" text="进阶" />
+## 泛型擦除是什么？为什么 Java 泛型不支持基本类型？ <Badge type="warning" text="进阶" /> {#q4}
 
 ::: details 参考答案
 **类型擦除（Type Erasure）**：Java 泛型只存在于编译期，编译后泛型参数被**擦除**为原始类型（无界擦除为 Object，有界擦除为上界类型），并在必要处插入强制类型转换。
@@ -111,7 +122,7 @@ a.getClass() == b.getClass();   // true！运行时都是 ArrayList
 - 提及 Valhalla 项目正在解决基本类型泛型化问题。
 :::
 
-## 接口和抽象类的区别？什么时候用哪个？ <Badge type="tip" text="基础" />
+## 接口和抽象类的区别？什么时候用哪个？ <Badge type="tip" text="基础" /> {#q5}
 
 ::: details 参考答案
 | 维度 | 抽象类 | 接口 |
@@ -130,7 +141,7 @@ a.getClass() == b.getClass();   // true！运行时都是 ArrayList
 **常见追问**：*JDK 8 接口有了 default 方法，抽象类还有必要吗？* → 有——接口仍不能持有实例状态、没有构造器、default 方法不能覆盖 Object 方法；模板方法模式仍需抽象类。
 :::
 
-## JDK 8 → 21 有哪些重要新特性？ <Badge type="danger" text="高频" />
+## JDK 8 → 21 有哪些重要新特性？ <Badge type="danger" text="高频" /> {#q6}
 
 ::: details 参考答案
 **JDK 8（基石版本）**：

@@ -1,6 +1,21 @@
 # Agent 框架与工程实践
 
-## LangChain 和 LangGraph 有什么区别？分别适用什么场景？ <Badge type="tip" text="基础" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [LangChain 和 LangGraph 有什么区别？分别适用什么场景？](#q1) | 基础 |
+| 2 | [如何管理 Agent 的上下文窗口，避免长任务中上下文爆炸？](#q2) | 高频 |
+| 3 | [什么是 Prompt Engineering 中的少样本提示（Few-shot）和思维链（CoT）？](#q3) | 基础 |
+| 4 | [Agent 项目如何做可观测性（Observability）？](#q4) | 进阶 |
+| 5 | [设计一个"智能客服 Agent"，你会如何架构？](#q5) | 系统设计 |
+| 6 | [如何控制 Agent 的调用成本？](#q6) | 进阶 |
+| 7 | [什么是提示注入（Prompt Injection）？工程上如何防御？](#q7) | 进阶 |
+| 8 | [如何让 LLM 稳定输出结构化 JSON？](#q8) | 基础 |
+| 9 | [流式输出用 SSE 还是 WebSocket？如何选型？](#q9) | 基础 |
+| 10 | [提示词模板为什么要做版本化管理？](#q10) | 进阶 |
+
+## LangChain 和 LangGraph 有什么区别？分别适用什么场景？ <Badge type="tip" text="基础" /> {#q1}
 
 ::: details 参考答案
 两者同属 LangChain 生态，但定位不同：
@@ -36,7 +51,7 @@ app = graph.compile()
 ```
 :::
 
-## 如何管理 Agent 的上下文窗口，避免长任务中上下文爆炸？ <Badge type="danger" text="高频" />
+## 如何管理 Agent 的上下文窗口，避免长任务中上下文爆炸？ <Badge type="danger" text="高频" /> {#q2}
 
 ::: details 参考答案
 长任务中对话历史 + 工具返回结果会迅速撑满上下文窗口，导致成本上升、注意力稀释（Context Rot）。常用策略：
@@ -62,7 +77,7 @@ app = graph.compile()
 **面试加分点**：提及 KV Cache 友好性——系统提示与工具定义放前缀且保持稳定、只做追加不改历史，可显著提高缓存命中率降低成本。
 :::
 
-## 什么是 Prompt Engineering 中的少样本提示（Few-shot）和思维链（CoT）？ <Badge type="tip" text="基础" />
+## 什么是 Prompt Engineering 中的少样本提示（Few-shot）和思维链（CoT）？ <Badge type="tip" text="基础" /> {#q3}
 
 ::: details 参考答案
 **Few-shot Prompting（少样本提示）**：
@@ -81,7 +96,7 @@ app = graph.compile()
 **面试加分点**：指出对 o1/R1 等**推理模型**（Reasoning Models），显式 CoT 提示可能是多余甚至有害的——模型内部已进行长链推理，提示词应只描述任务与约束。
 :::
 
-## Agent 项目如何做可观测性（Observability）？ <Badge type="warning" text="进阶" />
+## Agent 项目如何做可观测性（Observability）？ <Badge type="warning" text="进阶" /> {#q4}
 
 ::: details 参考答案
 Agent 的非确定性使可观测性成为生产落地的刚需，核心是**全链路追踪（Tracing）**：
@@ -103,7 +118,7 @@ Agent 的非确定性使可观测性成为生产落地的刚需，核心是**全
 - 设置成本告警：单任务 Token 超阈值、循环次数异常时告警。
 :::
 
-## 设计一个"智能客服 Agent"，你会如何架构？ <Badge type="danger" text="系统设计" />
+## 设计一个"智能客服 Agent"，你会如何架构？ <Badge type="danger" text="系统设计" /> {#q5}
 
 ::: details 参考答案
 可以按"分层 + 路由"的思路作答：
@@ -133,7 +148,7 @@ Agent 的非确定性使可观测性成为生产落地的刚需，核心是**全
 **面试加分点**：主动讨论 trade-off——如"为什么不让一个大而全的 Agent 处理所有事"（可控性、成本、故障隔离），以及降级方案（LLM 服务不可用时回退到规则引擎 + FAQ）。
 :::
 
-## 如何控制 Agent 的调用成本？ <Badge type="warning" text="进阶" />
+## 如何控制 Agent 的调用成本？ <Badge type="warning" text="进阶" /> {#q6}
 
 ::: details 参考答案
 成本控制可以从五个方向入手：
@@ -161,7 +176,7 @@ Agent 的非确定性使可观测性成为生产落地的刚需，核心是**全
 - Tracing 面板定位 Token 消耗大户（通常是巨型工具返回或失控循环）。
 :::
 
-## 什么是提示注入（Prompt Injection）？工程上如何防御？ <Badge type="warning" text="进阶" />
+## 什么是提示注入（Prompt Injection）？工程上如何防御？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 **提示注入**是指攻击者通过输入内容中夹带的恶意指令，覆盖或绕过系统提示中的控制逻辑，让模型执行开发者不期望的行为——如泄露系统提示、越权调用工具、输出违规内容。
@@ -182,7 +197,7 @@ Agent 的非确定性使可观测性成为生产落地的刚需，核心是**全
 **面试加分点**：强调没有任何单一手段能 100% 防住注入（本质是模型无法严格区分指令与数据），因此答案的重心应放在**限制注入成功后的爆炸半径**——最小权限 + 人工确认 + 审计日志。
 :::
 
-## 如何让 LLM 稳定输出结构化 JSON？ <Badge type="tip" text="基础" />
+## 如何让 LLM 稳定输出结构化 JSON？ <Badge type="tip" text="基础" /> {#q8}
 
 ::: details 参考答案
 业务系统对接 LLM 时（如订单抽取、意图分类），必须拿到**格式稳定、可被程序解析**的结构化输出，常用手段按可靠性递进：
@@ -207,7 +222,7 @@ else:
 **常见追问**：*约束解码保证了语法合法，还需要校验吗？* → 需要。Schema 只能约束结构与类型，无法保证**业务语义**正确（如金额为负数、日期早于今天），业务校验永远不能省。
 :::
 
-## 流式输出用 SSE 还是 WebSocket？如何选型？ <Badge type="tip" text="基础" />
+## 流式输出用 SSE 还是 WebSocket？如何选型？ <Badge type="tip" text="基础" /> {#q9}
 
 ::: details 参考答案
 AI 应用逐字流式输出的两种主流传输方案：
@@ -227,7 +242,7 @@ AI 应用逐字流式输出的两种主流传输方案：
 **常见追问**：*SSE 请求中途如何取消？* → 客户端 `AbortController` 中断请求，服务端监听连接断开事件，及时取消对 LLM 的下游请求，避免白白消耗 Token。
 :::
 
-## 提示词模板为什么要做版本化管理？ <Badge type="warning" text="进阶" />
+## 提示词模板为什么要做版本化管理？ <Badge type="warning" text="进阶" /> {#q10}
 
 ::: details 参考答案
 核心认知：**提示词不是配置文案，而是业务逻辑的一部分**——它直接决定模型行为，一次"顺手优化"就可能让线上效果大幅回退。因此要像管理代码一样管理提示词：

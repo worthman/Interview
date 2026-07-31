@@ -12,6 +12,15 @@
 | [JVM 虚拟机](./jvm) | 内存区域、垃圾回收、类加载、调优实战 | ⭐⭐ ~ ⭐⭐⭐ |
 | [Spring 生态](./spring) | IoC/AOP、Bean 生命周期、事务、Spring Boot | ⭐⭐ ~ ⭐⭐⭐ |
 
+## 🧭 资源导航
+
+| 分类 | 内容 |
+| --- | --- |
+| [🔥 高频面试题 TOP 20](./hot-questions) | 按频率排序的必刷题清单，含答题策略 |
+| [🔗 官方地址导航](./official) | OpenJDK / Spring / Netty 等框架官网与文档 |
+| [📚 学习资料推荐](./resources) | 《深入理解 JVM》等书籍与 JavaGuide 等面试库 |
+| [🌟 精选开源项目](./projects) | Spring / RocketMQ / mall 等 GitHub 明星项目，含技术栈与亮点 |
+
 ## 🎯 学习建议
 
 ::: tip 备考路线

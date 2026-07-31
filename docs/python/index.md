@@ -11,6 +11,15 @@
 | [并发编程](./concurrency) | GIL、多线程/多进程、asyncio 异步编程 | ⭐⭐ ~ ⭐⭐⭐ |
 | [Web 开发与框架](./web) | Django/Flask/FastAPI、WSGI/ASGI、ORM | ⭐⭐ ~ ⭐⭐⭐ |
 
+## 🧭 资源导航
+
+| 分类 | 内容 |
+| --- | --- |
+| [🔥 高频面试题 TOP 20](./hot-questions) | 按频率排序的必刷题清单，含答题策略 |
+| [🔗 官方地址导航](./official) | Python 官方 / Django / FastAPI 等框架官网与文档 |
+| [📚 学习资料推荐](./resources) | 《流畅的 Python》等书籍、教程与面试题库 |
+| [🌟 精选开源项目](./projects) | FastAPI / vLLM / Celery 等 GitHub 明星项目，含技术栈与亮点 |
+
 ## 🎯 学习建议
 
 ::: tip 备考路线

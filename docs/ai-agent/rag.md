@@ -1,6 +1,22 @@
 # RAG 检索增强生成
 
-## 什么是 RAG？请描述一个标准 RAG 系统的完整流程 <Badge type="tip" text="基础" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是 RAG？请描述一个标准 RAG 系统的完整流程](#q1) | 基础 |
+| 2 | [文档分块（Chunking）有哪些策略？如何选择块大小？](#q2) | 进阶 |
+| 3 | [什么是混合检索（Hybrid Search）？为什么需要它？](#q3) | 进阶 |
+| 4 | [Embedding 模型如何选型？维度越高越好吗？](#q4) | 基础 |
+| 5 | [RAG 效果不好时，如何系统性地排查与优化？](#q5) | 高频 |
+| 6 | [什么是 GraphRAG？它与传统 RAG 的区别是什么？](#q6) | 热点 |
+| 7 | [Agentic RAG 是什么？与固定管道 RAG 有什么不同？](#q7) | 热点 |
+| 8 | [做知识型问答时，什么时候选微调，什么时候选 RAG？](#q8) | 基础 |
+| 9 | [什么是 Query Rewrite（查询改写）？Metadata Filter 有什么作用？](#q9) | 进阶 |
+| 10 | [RAG 系统应该怎么评测？](#q10) | 进阶 |
+| 11 | [知识库内容经常更新，RAG 系统怎么保证新鲜度？](#q11) | 进阶 |
+
+## 什么是 RAG？请描述一个标准 RAG 系统的完整流程 <Badge type="tip" text="基础" /> {#q1}
 
 ::: details 参考答案
 **RAG（Retrieval-Augmented Generation，检索增强生成）**：在生成回答前，先从外部知识库中检索相关内容注入提示词，让 LLM 基于检索到的事实作答。它解决了 LLM 三大痛点：知识过时、私有数据缺失、幻觉。
@@ -23,7 +39,7 @@
 **RAG vs 微调如何选择？** 知识频繁更新、需要溯源、私有数据 → RAG；改变模型行为风格、注入领域语言模式 → 微调；两者常常结合使用。
 :::
 
-## 文档分块（Chunking）有哪些策略？如何选择块大小？ <Badge type="warning" text="进阶" />
+## 文档分块（Chunking）有哪些策略？如何选择块大小？ <Badge type="warning" text="进阶" /> {#q2}
 
 ::: details 参考答案
 **常见分块策略**：
@@ -45,7 +61,7 @@
 - 最佳实践：**没有万能值**，应基于自己的评测集对不同配置做 A/B 实验。
 :::
 
-## 什么是混合检索（Hybrid Search）？为什么需要它？ <Badge type="warning" text="进阶" />
+## 什么是混合检索（Hybrid Search）？为什么需要它？ <Badge type="warning" text="进阶" /> {#q3}
 
 ::: details 参考答案
 **混合检索** = 稠密向量检索（语义）+ 稀疏关键词检索（BM25 等）的组合。
@@ -66,7 +82,7 @@
 **进一步优化**：融合后再接 **Cross-Encoder Reranker**（如 bge-reranker）做精排，形成"召回（多路）→ 融合 → 精排"的经典三段式。
 :::
 
-## Embedding 模型如何选型？维度越高越好吗？ <Badge type="tip" text="基础" />
+## Embedding 模型如何选型？维度越高越好吗？ <Badge type="tip" text="基础" /> {#q4}
 
 ::: details 参考答案
 **选型考量因素**：
@@ -84,7 +100,7 @@
 **重要提醒**：更换 Embedding 模型后**必须重建全部索引**——不同模型的向量空间互不兼容。查询与文档必须使用同一模型编码。
 :::
 
-## RAG 效果不好时，如何系统性地排查与优化？ <Badge type="danger" text="高频" />
+## RAG 效果不好时，如何系统性地排查与优化？ <Badge type="danger" text="高频" /> {#q5}
 
 ::: details 参考答案
 按"先定位、再优化"的思路，把问题拆解到具体环节：
@@ -119,7 +135,7 @@
 **面试加分点**：提到用 RAGAS 等框架自动化评估四大指标：Context Precision、Context Recall、Faithfulness、Answer Relevancy。
 :::
 
-## 什么是 GraphRAG？它与传统 RAG 的区别是什么？ <Badge type="danger" text="热点" />
+## 什么是 GraphRAG？它与传统 RAG 的区别是什么？ <Badge type="danger" text="热点" /> {#q6}
 
 ::: details 参考答案
 **GraphRAG** 是微软提出的基于知识图谱的 RAG 方案，核心是先用 LLM 从文档中抽取**实体与关系**构建知识图谱，再基于图结构进行检索增强。
@@ -142,7 +158,7 @@
 **适用判断**：文档间存在丰富的实体关联、用户常问跨文档/汇总类问题时才值得上 GraphRAG；简单知识问答用传统 RAG 性价比更高。
 :::
 
-## Agentic RAG 是什么？与固定管道 RAG 有什么不同？ <Badge type="danger" text="热点" />
+## Agentic RAG 是什么？与固定管道 RAG 有什么不同？ <Badge type="danger" text="热点" /> {#q7}
 
 ::: details 参考答案
 **Agentic RAG**：把检索当作 Agent 可调用的**工具**，由 LLM 自主决策何时检索、检索什么、是否需要再次检索，而不是走固定的"检索 → 生成"单向管道。
@@ -164,7 +180,7 @@
 **代价**：多次 LLM 调用带来延迟与成本上升，且行为可控性下降——工程上通常限制最大检索轮数，并对高频简单查询保留快速通道。
 :::
 
-## 做知识型问答时，什么时候选微调，什么时候选 RAG？ <Badge type="tip" text="基础" />
+## 做知识型问答时，什么时候选微调，什么时候选 RAG？ <Badge type="tip" text="基础" /> {#q8}
 
 ::: details 参考答案
 **选 RAG 的信号**：
@@ -180,7 +196,7 @@
 **关键区分**：微调改变的是**行为模式**，RAG 补充的是**事实知识**——用微调注入事实知识既贵又容易过时还无法溯源。真实项目往往不是二选一：**微调把模型行为调顺，RAG 解决知识实时性**。
 :::
 
-## 什么是 Query Rewrite（查询改写）？Metadata Filter 有什么作用？ <Badge type="warning" text="进阶" />
+## 什么是 Query Rewrite（查询改写）？Metadata Filter 有什么作用？ <Badge type="warning" text="进阶" /> {#q9}
 
 ::: details 参考答案
 **Query Rewrite / Multi-Query**：在正式检索前，先把用户原问题改写得更适合检索，或扩展成多个表达方式并行检索。
@@ -198,7 +214,7 @@
 2. **权限控制**：企业级 RAG 中，过滤条件就是权限边界——**这往往比向量相似度本身更重要**，绝不能把无权查看的文档召回给用户。
 :::
 
-## RAG 系统应该怎么评测？ <Badge type="warning" text="进阶" />
+## RAG 系统应该怎么评测？ <Badge type="warning" text="进阶" /> {#q10}
 
 ::: details 参考答案
 **核心思路：拆成两层分别评测**——否则只看最终答案，无法定位问题出在召回、重排还是生成。
@@ -222,7 +238,7 @@
 3. 线上结合用户反馈（点赞/追问率/人工接管率）持续监控。
 :::
 
-## 知识库内容经常更新，RAG 系统怎么保证新鲜度？ <Badge type="warning" text="进阶" />
+## 知识库内容经常更新，RAG 系统怎么保证新鲜度？ <Badge type="warning" text="进阶" /> {#q11}
 
 ::: details 参考答案
 **核心：建立增量更新机制，而不是每次全量重建**。

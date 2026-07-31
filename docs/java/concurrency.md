@@ -1,6 +1,21 @@
 # Java 并发编程
 
-## Java 内存模型（JMM）是什么？volatile 的作用与原理？ <Badge type="danger" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [Java 内存模型（JMM）是什么？volatile 的作用与原理？](#q1) | 必考 |
+| 2 | [synchronized 的实现原理？锁升级过程是怎样的？](#q2) | 必考 |
+| 3 | [线程池的核心参数与工作流程？如何合理配置？](#q3) | 必考 |
+| 4 | [AQS 是什么？它的核心原理是怎样的？](#q4) | 高级 |
+| 5 | [ThreadLocal 的原理是什么？为什么会内存泄漏？](#q5) | 高频 |
+| 6 | [CAS 是什么？ABA 问题如何解决？](#q6) | 进阶 |
+| 7 | [Java 线程有哪些状态？各状态之间如何转换？](#q7) | 必考 |
+| 8 | [读锁和写锁有什么区别？](#q8) | 进阶 |
+| 9 | [开发中如何避免死锁？出现死锁故障怎么排查解决？](#q9) | 必考 |
+| 10 | [线程池频繁触发拒绝策略该怎么办？](#q10) | 进阶 |
+
+## Java 内存模型（JMM）是什么？volatile 的作用与原理？ <Badge type="danger" text="必考" /> {#q1}
 
 ::: details 参考答案
 **JMM（Java Memory Model）** 定义了多线程环境下变量的访问规则：每个线程有自己的**工作内存**（对寄存器/CPU 缓存的抽象），共享变量存于**主内存**，线程对变量的操作必须在工作内存中进行——由此产生**可见性、原子性、有序性**三大问题。
@@ -35,7 +50,7 @@ public class Singleton {
 **happens-before 规则**（面试常问）：程序顺序规则、volatile 写先于读、解锁先于加锁、线程 start/join、传递性——它是判断并发可见性的官方依据。
 :::
 
-## synchronized 的实现原理？锁升级过程是怎样的？ <Badge type="danger" text="必考" />
+## synchronized 的实现原理？锁升级过程是怎样的？ <Badge type="danger" text="必考" /> {#q2}
 
 ::: details 参考答案
 **实现原理**：
@@ -66,7 +81,7 @@ public class Singleton {
 **选择建议**：优先 synchronized（简单、JVM 持续优化）；需要高级特性（超时、中断、公平锁、多条件）时用 ReentrantLock。
 :::
 
-## 线程池的核心参数与工作流程？如何合理配置？ <Badge type="danger" text="必考" />
+## 线程池的核心参数与工作流程？如何合理配置？ <Badge type="danger" text="必考" /> {#q3}
 
 ::: details 参考答案
 **ThreadPoolExecutor 七大参数**：
@@ -105,7 +120,7 @@ new ThreadPoolExecutor(
 - *虚拟线程时代还需要线程池吗？* → 虚拟线程廉价，不应池化虚拟线程本身，但仍需 Semaphore 等手段限制对下游资源的并发度。
 :::
 
-## AQS 是什么？它的核心原理是怎样的？ <Badge type="danger" text="高级" />
+## AQS 是什么？它的核心原理是怎样的？ <Badge type="danger" text="高级" /> {#q4}
 
 ::: details 参考答案
 **AQS（AbstractQueuedSynchronizer）** 是 JUC 包的同步器基础框架，ReentrantLock、Semaphore、CountDownLatch、ReentrantReadWriteLock 等都基于它构建。
@@ -131,7 +146,7 @@ tryAcquire 尝试获取（CAS 修改 state）
 **面试加分点**：结合 CountDownLatch 说明共享模式——state 初始化为 count，`countDown()` 递减，减到 0 时唤醒所有等待线程。
 :::
 
-## ThreadLocal 的原理是什么？为什么会内存泄漏？ <Badge type="danger" text="高频" />
+## ThreadLocal 的原理是什么？为什么会内存泄漏？ <Badge type="danger" text="高频" /> {#q5}
 
 ::: details 参考答案
 **原理**：每个 Thread 对象内部持有一个 `ThreadLocalMap`，以 ThreadLocal 实例为 key（弱引用）、业务值为 value。`threadLocal.get()` 实际是：取当前线程的 map → 以自己为 key 查值。数据隔离的本质是**值存在线程自己身上**。
@@ -164,7 +179,7 @@ try {
 - *父子线程传值？* → `InheritableThreadLocal`（创建子线程时复制）；线程池场景失效 → 阿里 `TransmittableThreadLocal`（TTL）。
 :::
 
-## CAS 是什么？ABA 问题如何解决？ <Badge type="warning" text="进阶" />
+## CAS 是什么？ABA 问题如何解决？ <Badge type="warning" text="进阶" /> {#q6}
 
 ::: details 参考答案
 **CAS（Compare-And-Swap）**：CPU 原子指令（x86 的 `lock cmpxchg`），包含三个操作数——内存位置 V、期望值 A、新值 B：仅当 V 的当前值等于 A 时才更新为 B，否则失败（通常配合自旋重试）。Java 中通过 `Unsafe`/`VarHandle` 暴露，是 Atomic 系列类与 AQS 的基石。
@@ -184,7 +199,7 @@ count.incrementAndGet();   // 底层：自旋 CAS(V, expect, expect+1)
 **高频追问**：*Atomic 类与 volatile 的关系？* → Atomic 内部的 value 用 volatile 保证可见性，CAS 保证复合操作原子性，两者配合缺一不可。
 :::
 
-## Java 线程有哪些状态？各状态之间如何转换？ <Badge type="danger" text="必考" />
+## Java 线程有哪些状态？各状态之间如何转换？ <Badge type="danger" text="必考" /> {#q7}
 
 ::: details 参考答案
 `java.lang.Thread.State` 枚举定义了 **6 种状态**：
@@ -219,7 +234,7 @@ NEW ──start()──▶ RUNNABLE ──run()结束/异常──▶ TERMINATED
 - TERMINATED 的线程不能再 `start()`，否则抛 `IllegalThreadStateException`。
 :::
 
-## 读锁和写锁有什么区别？ <Badge type="warning" text="进阶" />
+## 读锁和写锁有什么区别？ <Badge type="warning" text="进阶" /> {#q8}
 
 ::: details 参考答案
 读写锁是 `ReentrantReadWriteLock` 提供的两种锁，核心是**读写分离**：
@@ -249,7 +264,7 @@ try {
 **高频追问**：*读多写少但写线程总抢不到锁怎么办？* → 读锁频繁时写线程可能饥饿，JDK 8+ 可改用 `StampedLock`（支持乐观读，写优先级更好），但它不可重入、不支持 Condition。
 :::
 
-## 开发中如何避免死锁？出现死锁故障怎么排查解决？ <Badge type="danger" text="必考" />
+## 开发中如何避免死锁？出现死锁故障怎么排查解决？ <Badge type="danger" text="必考" /> {#q9}
 
 ::: details 参考答案
 **预防：破坏死锁四个必要条件**（互斥、请求与保持、不可剥夺、循环等待）：
@@ -275,7 +290,7 @@ jstack <pid> > dump.txt      # 2. 导出线程堆栈
 **面试加分点**：提及 `Arthas thread -b` 一条命令直接定位死锁线程；以及 `ThreadMXBean.findDeadlockedThreads()` 可在代码内做死锁自检。
 :::
 
-## 线程池频繁触发拒绝策略该怎么办？ <Badge type="warning" text="进阶" />
+## 线程池频繁触发拒绝策略该怎么办？ <Badge type="warning" text="进阶" /> {#q10}
 
 ::: details 参考答案
 频繁拒绝的本质：**任务提交速度持续大于处理能力**。按"紧急止损 → 定位原因 → 参数/任务优化 → 架构优化"四步处理：

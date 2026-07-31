@@ -1,6 +1,17 @@
 # JavaScript 异步编程
 
-## 什么是事件循环（Event Loop）？宏任务与微任务的执行顺序？ <Badge type="tip" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [什么是事件循环（Event Loop）？宏任务与微任务的执行顺序？](#q1) | 必考 |
+| 2 | [Promise 有哪些状态与核心方法？如何手写 Promise.all？](#q2) | 必考 |
+| 3 | [async/await 的原理是什么？相比 Promise 链的优势？](#q3) | 高频 |
+| 4 | [setTimeout 的延迟准确吗？为什么？](#q4) | 基础 |
+| 5 | [浏览器和 Node.js 的事件循环有什么区别？](#q5) | 进阶 |
+| 6 | [Promise 常用方法有哪些？all、race、allSettled、any 的区别？](#q6) | 基础 |
+
+## 什么是事件循环（Event Loop）？宏任务与微任务的执行顺序？ <Badge type="tip" text="必考" /> {#q1}
 
 ::: details 参考答案
 JavaScript 是单线程语言，通过**事件循环**实现异步：同步代码在调用栈执行，异步任务完成后回调进入任务队列，栈空时事件循环取出队列任务执行。
@@ -24,7 +35,7 @@ console.log('4');                          // 同步
 **常见追问**：*`await` 后面的代码何时执行？* → 等价于 `Promise.then`，进入微任务队列；`await` 右侧表达式本身是同步执行的。
 :::
 
-## Promise 有哪些状态与核心方法？如何手写 Promise.all？ <Badge type="tip" text="必考" />
+## Promise 有哪些状态与核心方法？如何手写 Promise.all？ <Badge type="tip" text="必考" /> {#q2}
 
 ::: details 参考答案
 **三种状态**：`pending` → `fulfilled` / `rejected`，状态一旦改变**不可逆**。
@@ -60,7 +71,7 @@ function promiseAll(promises) {
 **常见追问**：*`then` 的链式调用原理？* → `then` 返回**新的 Promise**，回调的返回值（或抛错）决定新 Promise 的状态；返回 Promise 时会展开（thenable 解析）。
 :::
 
-## async/await 的原理是什么？相比 Promise 链的优势？ <Badge type="tip" text="高频" />
+## async/await 的原理是什么？相比 Promise 链的优势？ <Badge type="tip" text="高频" /> {#q3}
 
 ::: details 参考答案
 `async/await` 是 **Generator + Promise 的语法糖**：
@@ -88,7 +99,7 @@ const [ra, rb] = await Promise.all([fetchA(), fetchB()]);
 - *如何实现并发数控制？* → 维护执行池，每个任务完成后从队列补位（手写 `pLimit` 是高级岗常见追问）。
 :::
 
-## setTimeout 的延迟准确吗？为什么？ <Badge type="tip" text="基础" />
+## setTimeout 的延迟准确吗？为什么？ <Badge type="tip" text="基础" /> {#q4}
 
 ::: details 参考答案
 **不准确**，`setTimeout(fn, delay)` 的 `delay` 只是**最小延迟**，实际执行时机受多个因素影响：
@@ -107,7 +118,7 @@ while (Date.now() - start < 200) {} // 阻塞 200ms → 输出约 200
 **常见追问**：*需要精确计时怎么办？* → 用 `requestAnimationFrame`（跟随渲染帧）、Web Worker（不受主线程阻塞）或基于 `performance.now()` 的时间补偿。
 :::
 
-## 浏览器和 Node.js 的事件循环有什么区别？ <Badge type="warning" text="进阶" />
+## 浏览器和 Node.js 的事件循环有什么区别？ <Badge type="warning" text="进阶" /> {#q5}
 
 ::: details 参考答案
 两者都是"宏任务 + 微任务"模型，但实现机制和执行细节有明显差异：
@@ -143,7 +154,7 @@ Promise.resolve().then(() => console.log('promise'));
 **面试加分点**：指出 Node 11+ 已向浏览器行为对齐——每执行完一个定时器宏任务就清空微任务，而不再批量执行同阶段队列，但阶段化架构和 nextTick 优先级的差异依然存在。
 :::
 
-## Promise 常用方法有哪些？all、race、allSettled、any 的区别？ <Badge type="tip" text="基础" />
+## Promise 常用方法有哪些？all、race、allSettled、any 的区别？ <Badge type="tip" text="基础" /> {#q6}
 
 ::: details 参考答案
 **实例方法**：`then`（处理成功）、`catch`（捕获异常）、`finally`（无论成败都执行）；**静态方法**：`resolve`、`reject`、`all`、`race`、`allSettled`、`any`。

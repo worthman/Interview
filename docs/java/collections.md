@@ -1,6 +1,18 @@
 # Java 集合框架
 
-## HashMap 的底层实现原理是什么？（JDK 8） <Badge type="danger" text="必考" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [HashMap 的底层实现原理是什么？（JDK 8）](#q1) | 必考 |
+| 2 | [ConcurrentHashMap 是如何保证线程安全的？](#q2) | 必考 |
+| 3 | [ArrayList 和 LinkedList 的区别？ArrayList 扩容机制是什么？](#q3) | 必考 |
+| 4 | [HashMap、LinkedHashMap、TreeMap 有什么区别？](#q4) | 基础 |
+| 5 | [fail-fast 和 fail-safe 是什么？](#q5) | 进阶 |
+| 6 | [HashSet 的底层原理是什么？为什么它无序且不重复？](#q6) | 基础 |
+| 7 | [什么是写时复制（Copy-On-Write）？适用什么场景？](#q7) | 进阶 |
+
+## HashMap 的底层实现原理是什么？（JDK 8） <Badge type="danger" text="必考" /> {#q1}
 
 ::: details 参考答案
 **数据结构**：数组 + 链表 + 红黑树。
@@ -26,7 +38,7 @@
 - *HashMap 线程安全吗？* → 不安全：并发 put 丢数据、size 不准、并发修改抛 ConcurrentModificationException → 用 ConcurrentHashMap。
 :::
 
-## ConcurrentHashMap 是如何保证线程安全的？ <Badge type="danger" text="必考" />
+## ConcurrentHashMap 是如何保证线程安全的？ <Badge type="danger" text="必考" /> {#q2}
 
 ::: details 参考答案
 **JDK 7：分段锁（Segment）**
@@ -48,7 +60,7 @@
 - *复合操作安全吗？* → 单个方法原子，但 `get 再 put` 的组合不原子 → 用 `computeIfAbsent`、`merge` 等原子复合方法。
 :::
 
-## ArrayList 和 LinkedList 的区别？ArrayList 扩容机制是什么？ <Badge type="tip" text="必考" />
+## ArrayList 和 LinkedList 的区别？ArrayList 扩容机制是什么？ <Badge type="tip" text="必考" /> {#q3}
 
 ::: details 参考答案
 **核心区别**：
@@ -74,7 +86,7 @@
 - *线程安全的替代？* → `CopyOnWriteArrayList`（写时复制，读多写少场景）。
 :::
 
-## HashMap、LinkedHashMap、TreeMap 有什么区别？ <Badge type="tip" text="基础" />
+## HashMap、LinkedHashMap、TreeMap 有什么区别？ <Badge type="tip" text="基础" /> {#q4}
 
 ::: details 参考答案
 | 维度 | HashMap | LinkedHashMap | TreeMap |
@@ -106,7 +118,7 @@ class LRUCache<K, V> extends LinkedHashMap<K, V> {
 - **TreeMap 范围查询**：`firstKey()`、`floorKey(k)`、`subMap(from, to)`，适合排行榜、区间统计。
 :::
 
-## fail-fast 和 fail-safe 是什么？ <Badge type="warning" text="进阶" />
+## fail-fast 和 fail-safe 是什么？ <Badge type="warning" text="进阶" /> {#q5}
 
 ::: details 参考答案
 **fail-fast（快速失败）**：
@@ -132,7 +144,7 @@ while (it.hasNext()) {
 ```
 :::
 
-## HashSet 的底层原理是什么？为什么它无序且不重复？ <Badge type="tip" text="基础" />
+## HashSet 的底层原理是什么？为什么它无序且不重复？ <Badge type="tip" text="基础" /> {#q6}
 
 ::: details 参考答案
 **底层实现**：HashSet 内部完全基于 **HashMap** 实现——元素作为 HashMap 的 **key** 存储，value 统一是一个共享的哨兵对象 `PRESENT`：
@@ -163,7 +175,7 @@ public boolean add(E e) {
 **高频追问**：*自定义对象存入 HashSet 要注意什么？* → 必须同时重写 `hashCode()` 和 `equals()`，否则两个逻辑相等的对象 hash 不同会被当成两个元素；且作为元素的字段应保持不可变，存入后修改参与 hash 计算的字段会导致元素"丢失"（查不到也删不掉）。
 :::
 
-## 什么是写时复制（Copy-On-Write）？适用什么场景？ <Badge type="warning" text="进阶" />
+## 什么是写时复制（Copy-On-Write）？适用什么场景？ <Badge type="warning" text="进阶" /> {#q7}
 
 ::: details 参考答案
 **写时复制（COW）**是一种并发优化策略：读操作直接共享资源、完全不加锁；只有写操作时才复制一份副本，在副本上修改完成后再将引用指向新副本。

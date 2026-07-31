@@ -1,6 +1,20 @@
 # LLM 核心原理
 
-## 请简述 Transformer 的整体架构 <Badge type="tip" text="基础" />
+## 📑 本页题目导航
+
+| # | 题目 | 难度 |
+| --- | --- | --- |
+| 1 | [请简述 Transformer 的整体架构](#q1) | 基础 |
+| 2 | [Self-Attention 的计算过程是什么？为什么要除以 √d_k？](#q2) | 进阶 |
+| 3 | [KV Cache 是什么？为什么能加速推理？](#q3) | 进阶 |
+| 4 | [SFT、RLHF、DPO 分别是什么？它们的关系是怎样的？](#q4) | 进阶 |
+| 5 | [LoRA 微调的原理是什么？相比全量微调有什么优劣？](#q5) | 基础 |
+| 6 | [什么是大模型的幻觉（Hallucination）？如何缓解？](#q6) | 高频 |
+| 7 | [Temperature、Top-p、Top-k 这些解码参数分别控制什么？](#q7) | 基础 |
+| 8 | [Tokenizer 是什么？为什么它对 AI 应用工程很重要？](#q8) | 基础 |
+| 9 | [量化、蒸馏、LoRA 分别解决什么问题？如何选择？](#q9) | 进阶 |
+
+## 请简述 Transformer 的整体架构 <Badge type="tip" text="基础" /> {#q1}
 
 ::: details 参考答案
 Transformer 由《Attention Is All You Need》（2017）提出，核心是**完全基于注意力机制**，抛弃了 RNN 的顺序计算。
@@ -22,7 +36,7 @@ Transformer 由《Attention Is All You Need》（2017）提出，核心是**完�
 **关键理解**：现代 LLM 几乎都是 Decoder-only + 因果掩码（Causal Mask），通过"预测下一个 Token"完成预训练。
 :::
 
-## Self-Attention 的计算过程是什么？为什么要除以 √d_k？ <Badge type="warning" text="进阶" />
+## Self-Attention 的计算过程是什么？为什么要除以 √d_k？ <Badge type="warning" text="进阶" /> {#q2}
 
 ::: details 参考答案
 **计算过程**：
@@ -45,7 +59,7 @@ $$
 **常见追问**：*Self-Attention 的时间复杂度？* → O(n²·d)，n 为序列长度。这也是长上下文优化（FlashAttention、稀疏注意力、线性注意力）的动机。
 :::
 
-## KV Cache 是什么？为什么能加速推理？ <Badge type="warning" text="进阶" />
+## KV Cache 是什么？为什么能加速推理？ <Badge type="warning" text="进阶" /> {#q3}
 
 ::: details 参考答案
 **背景**：LLM 自回归生成时，每生成一个新 Token 都要对**全部历史 Token** 做注意力计算。若不做优化，第 t 步需要重新计算前 t-1 个 Token 的 Key 和 Value，存在大量重复计算。
@@ -65,7 +79,7 @@ $$
 **面试加分点**：能解释 Prefill（首 Token 前的并行计算，算力瓶颈）与 Decode（逐 Token 生成，显存带宽瓶颈）两阶段差异。
 :::
 
-## SFT、RLHF、DPO 分别是什么？它们的关系是怎样的？ <Badge type="warning" text="进阶" />
+## SFT、RLHF、DPO 分别是什么？它们的关系是怎样的？ <Badge type="warning" text="进阶" /> {#q4}
 
 ::: details 参考答案
 这是 LLM 对齐（Alignment）训练的三个关键技术：
@@ -88,7 +102,7 @@ $$
 **面试加分点**：提及后续演进——GRPO（DeepSeek-R1 使用，面向可验证奖励的推理强化学习）、RLAIF（用 AI 反馈替代人类标注）。
 :::
 
-## LoRA 微调的原理是什么？相比全量微调有什么优劣？ <Badge type="tip" text="基础" />
+## LoRA 微调的原理是什么？相比全量微调有什么优劣？ <Badge type="tip" text="基础" /> {#q5}
 
 ::: details 参考答案
 **原理**：LoRA（Low-Rank Adaptation）基于一个假设——微调时权重的变化量 ΔW 是**低秩**的。因此冻结原始权重 W，只训练两个小矩阵：
@@ -112,7 +126,7 @@ $$
 **常见追问**：*QLoRA 的改进点？* → 将基座权重量化为 4-bit（NF4）存储，反量化计算，配合分页优化器进一步降低显存。
 :::
 
-## 什么是大模型的幻觉（Hallucination）？如何缓解？ <Badge type="danger" text="高频" />
+## 什么是大模型的幻觉（Hallucination）？如何缓解？ <Badge type="danger" text="高频" /> {#q6}
 
 ::: details 参考答案
 **定义**：模型生成看似流畅合理、但与事实不符或无中生有的内容。
@@ -136,7 +150,7 @@ $$
 **面试加分点**：区分两类幻觉——**事实性幻觉**（与世界知识冲突）与**忠实性幻觉**（与给定上下文冲突），RAG 主要解决前者，但可能引入后者（模型无视检索内容自由发挥）。
 :::
 
-## Temperature、Top-p、Top-k 这些解码参数分别控制什么？ <Badge type="tip" text="基础" />
+## Temperature、Top-p、Top-k 这些解码参数分别控制什么？ <Badge type="tip" text="基础" /> {#q7}
 
 ::: details 参考答案
 这些参数控制 LLM 从概率分布中**采样下一个 Token** 的策略：
@@ -160,7 +174,7 @@ $$
 **常见追问**：*为什么设置了 temperature=0 输出还可能不一致？* → 浮点运算的非确定性（GPU 并行归约顺序）、MoE 路由、批处理差异等。
 :::
 
-## Tokenizer 是什么？为什么它对 AI 应用工程很重要？ <Badge type="tip" text="基础" />
+## Tokenizer 是什么？为什么它对 AI 应用工程很重要？ <Badge type="tip" text="基础" /> {#q8}
 
 ::: details 参考答案
 **Tokenizer（分词器）** 负责把文本切分为模型真正处理的最小单元——**Token**。模型处理的既不是字符也不是单词，主流方案是子词（Subword）算法：BPE（GPT 系列）、WordPiece（BERT）、SentencePiece/Unigram（LLaMA、T5）。
@@ -177,7 +191,7 @@ $$
 **面试加分点**：能说明"为什么 9.11 > 9.9 这类错误与 Tokenizer 有关"（数字被切成不同 Token 片段影响比较）、以及做成本预估时应调用官方 tokenizer（如 tiktoken）实测而不是拍脑袋。
 :::
 
-## 量化、蒸馏、LoRA 分别解决什么问题？如何选择？ <Badge type="warning" text="进阶" />
+## 量化、蒸馏、LoRA 分别解决什么问题？如何选择？ <Badge type="warning" text="进阶" /> {#q9}
 
 ::: details 参考答案
 三者都是"让大模型更省资源"的手段，但关注点完全不同：

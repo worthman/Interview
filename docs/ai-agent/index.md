@@ -11,6 +11,15 @@
 | [RAG 检索增强生成](./rag) | 向量检索、分块策略、重排序、评估方法 | ⭐⭐ ~ ⭐⭐⭐ |
 | [Agent 框架与工程实践](./frameworks) | LangChain、LangGraph、MCP、多 Agent 协作 | ⭐⭐ ~ ⭐⭐⭐ |
 
+## 🧭 资源导航
+
+| 分类 | 内容 |
+| --- | --- |
+| [🔥 高频面试题 TOP 20](./hot-questions) | 按频率排序的必刷题清单，含答题策略 |
+| [🔗 官方地址导航](./official) | LangChain / LangGraph / MCP 等框架官网与文档 |
+| [📚 学习资料推荐](./resources) | 课程、书籍、必读论文与社区资源 |
+| [🌟 精选开源项目](./projects) | Dify / RAGFlow / MetaGPT 等 GitHub 明星项目，含技术栈与亮点 |
+
 ## 🎯 学习建议
 
 ::: tip 备考路线
