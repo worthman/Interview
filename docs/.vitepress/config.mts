@@ -54,7 +54,8 @@ export default defineConfig({
             { text: '语言基础', link: '/python/basics' },
             { text: '进阶特性', link: '/python/advanced' },
             { text: '并发编程', link: '/python/concurrency' },
-            { text: 'Web 开发与框架', link: '/python/web' }
+            { text: 'Web 开发与框架', link: '/python/web' },
+            { text: '🧪 在线演示 Playground', link: '/python/playground' }
           ]
         }
       ],
@@ -67,7 +68,8 @@ export default defineConfig({
             { text: '集合框架', link: '/java/collections' },
             { text: '并发编程', link: '/java/concurrency' },
             { text: 'JVM 虚拟机', link: '/java/jvm' },
-            { text: 'Spring 生态', link: '/java/spring' }
+            { text: 'Spring 生态', link: '/java/spring' },
+            { text: '🧪 在线演示 Playground', link: '/java/playground' }
           ]
         }
       ]
